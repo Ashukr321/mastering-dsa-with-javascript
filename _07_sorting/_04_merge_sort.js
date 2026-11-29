@@ -12,3 +12,42 @@
  *   Input:  [38, 27, 43, 3, 9, 82, 10]
  *   Output: [3, 9, 10, 27, 38, 43, 82]
  */
+
+// Approach 1: Top-down Recursion
+// Time: O(n log n) | Space: O(n)
+function mergeSorted(left, right) {
+  const out = [];
+  let i = 0;
+  let j = 0;
+  while (i < left.length && j < right.length) {
+    out.push(left[i] <= right[j] ? left[i++] : right[j++]); // <= keeps it stable
+  }
+  while (i < left.length) out.push(left[i++]);
+  while (j < right.length) out.push(right[j++]);
+  return out;
+}
+
+function mergeSortTopDown(arr) {
+  if (arr.length <= 1) return [...arr];
+  const mid = Math.floor(arr.length / 2);
+  return mergeSorted(mergeSortTopDown(arr.slice(0, mid)), mergeSortTopDown(arr.slice(mid)));
+}
+
+console.log(mergeSortTopDown([38, 27, 43, 3, 9, 82, 10])); // [3, 9, 10, 27, 38, 43, 82]
+
+// Approach 2: Bottom-up Iterative
+// Time: O(n log n) | Space: O(n)
+// Merge runs of size 1, 2, 4, ... with no recursion (no call-stack depth).
+function mergeSortBottomUp(input) {
+  let arr = [...input];
+  for (let size = 1; size < arr.length; size *= 2) {
+    const next = [];
+    for (let lo = 0; lo < arr.length; lo += 2 * size) {
+      next.push(...mergeSorted(arr.slice(lo, lo + size), arr.slice(lo + size, lo + 2 * size)));
+    }
+    arr = next;
+  }
+  return arr;
+}
+
+console.log(mergeSortBottomUp([38, 27, 43, 3, 9, 82, 10])); // [3, 9, 10, 27, 38, 43, 82]

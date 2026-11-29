@@ -10,3 +10,15 @@
  *   Input:  n = 12345
  *   Output: 54321
  */
+
+// Approach 1: Accumulator Recursion
+// Time: O(d) | Space: O(d)
+// Pop the last digit and push it onto acc: acc * 10 + digit.
+function reverseNumber(n, acc = 0) {
+  if (n < 0) return -reverseNumber(-n);
+  if (n === 0) return acc;
+  return reverseNumber(Math.floor(n / 10), acc * 10 + (n % 10));
+}
+
+console.log(reverseNumber(12345)); // 54321
+console.log(reverseNumber(-120)); // -21

@@ -19,3 +19,47 @@
  *           knows no one
  *   Output: 2 (the celebrity)
  */
+
+// Approach 1: Brute Force
+// Time: O(n^2) | Space: O(1)
+// A celebrity c knows nobody and is known by everyone else.
+function isCelebrity(matrix, c) {
+  for (let p = 0; p < matrix.length; p++) {
+    if (p !== c && (matrix[c][p] || !matrix[p][c])) return false;
+  }
+  return true;
+}
+
+function findCelebrityBrute(matrix) {
+  for (let c = 0; c < matrix.length; c++) {
+    if (isCelebrity(matrix, c)) return c;
+  }
+  return -1;
+}
+
+const party = [
+  [0, 1, 1, 0],
+  [0, 0, 1, 0],
+  [0, 0, 0, 0],
+  [1, 0, 1, 0],
+];
+console.log(findCelebrityBrute(party)); // 2
+
+// Approach 2: Stack Elimination
+// Time: O(n) | Space: O(n)
+function findCelebrityStack(matrix) {
+  const n = matrix.length;
+  if (n === 0) return -1;
+  const stack = Array.from({ length: n }, (_, i) => i);
+  while (stack.length > 1) {
+    const a = stack.pop();
+    const b = stack.pop();
+    // a knows b -> a is out; a does not know b -> b is out
+    stack.push(matrix[a][b] ? b : a);
+  }
+  const candidate = stack.pop();
+  return isCelebrity(matrix, candidate) ? candidate : -1;
+}
+
+console.log(findCelebrityStack(party)); // 2
+console.log(findCelebrityStack([[0, 1], [1, 0]])); // -1

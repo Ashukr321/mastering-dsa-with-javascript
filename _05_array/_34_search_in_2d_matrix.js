@@ -11,3 +11,41 @@
  *   Input:  matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3
  *   Output: true
  */
+
+// Approach 1: Staircase Search
+// Time: O(m + n) | Space: O(1)
+function searchMatrixStaircase(matrix, target) {
+  if (matrix.length === 0 || matrix[0].length === 0) return false;
+  // start top-right: moving left shrinks values, moving down grows them
+  let row = 0;
+  let col = matrix[0].length - 1;
+  while (row < matrix.length && col >= 0) {
+    const val = matrix[row][col];
+    if (val === target) return true;
+    if (val > target) col--;
+    else row++;
+  }
+  return false;
+}
+
+console.log(searchMatrixStaircase([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3)); // true
+
+// Approach 2: Flattened Binary Search
+// Time: O(log(m * n)) | Space: O(1)
+function searchMatrixBinary(matrix, target) {
+  if (matrix.length === 0 || matrix[0].length === 0) return false;
+  const cols = matrix[0].length;
+  let low = 0;
+  let high = matrix.length * cols - 1;
+  while (low <= high) {
+    const mid = low + Math.floor((high - low) / 2);
+    const val = matrix[Math.floor(mid / cols)][mid % cols];
+    if (val === target) return true;
+    if (val < target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return false;
+}
+
+console.log(searchMatrixBinary([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 3)); // true
+console.log(searchMatrixBinary([[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], 13)); // false

@@ -10,3 +10,15 @@
  *   Input:  n = 5
  *   Output: 5 4 3 2 1
  */
+
+// Approach 1: Recursion
+// Time: O(n) | Space: O(n)
+// Record the value before the recursive call, so the output is descending.
+function printDescending(n, out = []) {
+  if (n <= 0) return out;
+  out.push(n);
+  printDescending(n - 1, out);
+  return out;
+}
+
+console.log(printDescending(5).join(' ')); // 5 4 3 2 1

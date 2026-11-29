@@ -18,3 +18,17 @@
  *   Input:  Linear search for target in arr = [5, 3, 8, 1, 9]
  *   Output: Best case O(1) (target is first), Worst case O(n) (target is last or missing)
  */
+
+// Approach 1: Linear Search
+// Time: O(1) best, O(n) average/worst | Space: O(1)
+function linearSearchWithSteps(arr, target) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === target) return { index: i, steps: i + 1 };
+  }
+  return { index: -1, steps: arr.length };
+}
+
+const searchArr = [5, 3, 8, 1, 9];
+console.log(linearSearchWithSteps(searchArr, 5)); // { index: 0, steps: 1 } -> best case O(1)
+console.log(linearSearchWithSteps(searchArr, 9)); // { index: 4, steps: 5 } -> worst case O(n)
+console.log(linearSearchWithSteps(searchArr, 7)); // { index: -1, steps: 5 } -> missing, O(n)

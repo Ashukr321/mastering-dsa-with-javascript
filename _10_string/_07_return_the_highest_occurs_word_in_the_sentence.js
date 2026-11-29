@@ -11,3 +11,24 @@
  *   Input:  sentence = "the quick fox the lazy the"
  *   Output: "the"
  */
+
+// Approach 1: Frequency Map
+// Time: O(n) | Space: O(w) distinct words
+function mostFrequentWord(sentence) {
+  const words = sentence.trim().split(/\s+/).filter(Boolean);
+  const freq = new Map();
+  let best = '';
+  let bestCount = 0;
+  for (const word of words) {
+    const count = (freq.get(word) || 0) + 1;
+    freq.set(word, count);
+    if (count > bestCount) {
+      best = word;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+console.log(mostFrequentWord('the quick fox the lazy the')); // "the"
+console.log(mostFrequentWord('')); // ""

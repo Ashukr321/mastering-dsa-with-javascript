@@ -10,3 +10,35 @@
  *   Input:  list: 1 -> 2 -> 3 -> null, deleteAtBegin()
  *   Output: 2 -> 3 -> null
  */
+
+// Approach 1: Move Head
+// Time: O(1) | Space: O(1)
+class ListNode {
+  constructor(data, next = null) {
+    this.data = data;
+    this.next = next;
+  }
+}
+
+function buildList(values) {
+  let head = null;
+  for (let i = values.length - 1; i >= 0; i--) head = new ListNode(values[i], head);
+  return head;
+}
+
+function printList(head) {
+  const parts = [];
+  for (let node = head; node; node = node.next) parts.push(node.data);
+  parts.push('null');
+  return parts.join(' -> ');
+}
+
+function deleteAtBegin(head) {
+  if (!head) return null;
+  const newHead = head.next;
+  head.next = null; // detach old head
+  return newHead;
+}
+
+console.log(printList(deleteAtBegin(buildList([1, 2, 3])))); // 2 -> 3 -> null
+console.log(printList(deleteAtBegin(null))); // null

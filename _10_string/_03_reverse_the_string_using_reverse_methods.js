@@ -12,3 +12,20 @@
  *   Input:  str = "hello"
  *   Output: "olleh"
  */
+
+// Approach 1: Split Reverse Join
+// Time: O(n) | Space: O(n)
+function reverseSplit(str) {
+  return str.split('').reverse().join('');
+}
+
+console.log(reverseSplit('hello')); // "olleh"
+
+// Approach 2: Spread Reverse Join
+// Time: O(n) | Space: O(n)
+// Spreading iterates by code point, so emoji and other surrogate pairs stay intact.
+function reverseSpread(str) {
+  return [...str].reverse().join('');
+}
+
+console.log(reverseSpread('hello')); // "olleh"

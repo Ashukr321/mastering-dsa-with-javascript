@@ -16,3 +16,40 @@
  *   Input:  push(10), push(20), push(30), pop()
  *   Output: 30 removed, stack now [10, 20], peek() => 20
  */
+
+// Approach 1: Array-Backed Stack
+// Time: O(1) amortized per op | Space: O(n)
+class ArrayStack {
+  constructor() {
+    this.items = [];
+  }
+
+  push(value) {
+    this.items.push(value);
+  }
+
+  pop() {
+    if (this.isEmpty()) throw new Error("Stack underflow");
+    return this.items.pop();
+  }
+
+  peek() {
+    return this.isEmpty() ? undefined : this.items[this.items.length - 1];
+  }
+
+  isEmpty() {
+    return this.items.length === 0;
+  }
+
+  size() {
+    return this.items.length;
+  }
+}
+
+const arrayStack = new ArrayStack();
+arrayStack.push(10);
+arrayStack.push(20);
+arrayStack.push(30);
+console.log(arrayStack.pop()); // 30
+console.log(arrayStack.items); // [10, 20]
+console.log(arrayStack.peek()); // 20

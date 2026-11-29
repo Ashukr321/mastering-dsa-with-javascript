@@ -16,3 +16,40 @@
  *   Input:  nums = [2, 3, -2, 4]
  *   Output: 6 ([2, 3])
  */
+
+// Approach 1: Brute Force
+// Time: O(n^2) | Space: O(1)
+function maxProductBrute(nums) {
+  let best = -Infinity;
+  for (let i = 0; i < nums.length; i++) {
+    let product = 1;
+    for (let j = i; j < nums.length; j++) {
+      product *= nums[j];
+      best = Math.max(best, product);
+    }
+  }
+  return best;
+}
+
+console.log(maxProductBrute([2, 3, -2, 4])); // 6
+
+// Approach 2: Track Max And Min
+// Time: O(n) | Space: O(1)
+function maxProduct(nums) {
+  if (nums.length === 0) return 0;
+  let maxHere = nums[0];
+  let minHere = nums[0];
+  let best = nums[0];
+  for (let i = 1; i < nums.length; i++) {
+    const x = nums[i];
+    // a negative x turns the smallest product into the largest
+    const candidates = [x, maxHere * x, minHere * x];
+    maxHere = Math.max(...candidates);
+    minHere = Math.min(...candidates);
+    best = Math.max(best, maxHere);
+  }
+  return best;
+}
+
+console.log(maxProduct([2, 3, -2, 4])); // 6
+console.log(maxProduct([-2, 0, -1])); // 0

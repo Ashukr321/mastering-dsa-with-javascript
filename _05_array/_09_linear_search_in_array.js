@@ -10,3 +10,15 @@
  *   Input:  arr = [4, 2, 7, 1, 9], target = 7
  *   Output: 2 (index)
  */
+
+// Approach 1: Linear Search
+// Time: O(n) | Space: O(1)
+function linearSearch(arr, target) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === target) return i;
+  }
+  return -1;
+}
+
+console.log(linearSearch([4, 2, 7, 1, 9], 7)); // 2
+console.log(linearSearch([4, 2, 7, 1, 9], 5)); // -1

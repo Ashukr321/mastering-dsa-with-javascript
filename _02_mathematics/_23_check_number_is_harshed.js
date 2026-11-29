@@ -12,3 +12,19 @@
  *   Input:  18
  *   Output: true
  */
+
+// Approach 1: Digit Sum Check
+// Time: O(d) | Space: O(1)
+function isHarshad(num) {
+  if (num < 1) return false;
+  let sum = 0;
+  let n = num;
+  while (n > 0) {
+    sum += n % 10;
+    n = Math.floor(n / 10);
+  }
+  return num % sum === 0;
+}
+
+console.log(isHarshad(18)); // true (1 + 8 = 9, 18 % 9 === 0)
+console.log(isHarshad(19)); // false

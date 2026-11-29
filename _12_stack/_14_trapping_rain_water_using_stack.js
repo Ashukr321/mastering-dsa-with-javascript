@@ -17,3 +17,40 @@
  *   Input:  height = [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]
  *   Output: 6
  */
+
+// Approach 1: Brute Force
+// Time: O(n^2) | Space: O(1)
+function trapBrute(height) {
+  let water = 0;
+  for (let i = 0; i < height.length; i++) {
+    let leftMax = 0;
+    let rightMax = 0;
+    for (let j = 0; j <= i; j++) leftMax = Math.max(leftMax, height[j]);
+    for (let j = i; j < height.length; j++) rightMax = Math.max(rightMax, height[j]);
+    water += Math.min(leftMax, rightMax) - height[i];
+  }
+  return water;
+}
+
+console.log(trapBrute([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])); // 6
+
+// Approach 2: Monotonic Stack
+// Time: O(n) | Space: O(n)
+function trapStack(height) {
+  const stack = []; // indices with decreasing heights
+  let water = 0;
+  for (let i = 0; i < height.length; i++) {
+    while (stack.length && height[i] > height[stack[stack.length - 1]]) {
+      const valley = stack.pop();
+      if (!stack.length) break; // no left wall
+      const left = stack[stack.length - 1];
+      const width = i - left - 1;
+      const boundedHeight = Math.min(height[left], height[i]) - height[valley];
+      water += width * boundedHeight;
+    }
+    stack.push(i);
+  }
+  return water;
+}
+
+console.log(trapStack([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])); // 6

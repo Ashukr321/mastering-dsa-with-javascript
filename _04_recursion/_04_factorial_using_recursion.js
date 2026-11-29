@@ -10,3 +10,14 @@
  *   Input:  n = 5
  *   Output: 120
  */
+
+// Approach 1: Recursion
+// Time: O(n) | Space: O(n)
+function factorial(n) {
+  if (n < 0) throw new RangeError('factorial is not defined for negative numbers');
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+}
+
+console.log(factorial(5)); // 120
+console.log(factorial(0)); // 1

@@ -12,3 +12,51 @@
  *   Input:  nums = [3, 10, 5, 25, 2, 8]
  *   Output: 28 (5 XOR 25 = 28)
  */
+
+// Approach 1: Brute Force
+// Time: O(n^2) | Space: O(1)
+function findMaximumXORBrute(nums) {
+  let best = 0;
+  for (let i = 0; i < nums.length; i++) {
+    for (let j = i + 1; j < nums.length; j++) {
+      best = Math.max(best, nums[i] ^ nums[j]);
+    }
+  }
+  return best;
+}
+
+console.log(findMaximumXORBrute([3, 10, 5, 25, 2, 8])); // 28
+
+// Approach 2: Binary Trie
+// Time: O(31 * n) | Space: O(31 * n)
+function findMaximumXOR(nums) {
+  const HIGH_BIT = 30; // inputs are non-negative 31-bit integers
+  const root = [null, null];
+
+  for (const num of nums) {
+    let node = root;
+    for (let b = HIGH_BIT; b >= 0; b--) {
+      const bit = (num >> b) & 1;
+      node = node[bit] ??= [null, null];
+    }
+  }
+
+  let best = 0;
+  for (const num of nums) {
+    let node = root;
+    let xor = 0;
+    for (let b = HIGH_BIT; b >= 0; b--) {
+      const want = ((num >> b) & 1) ^ 1; // greedily take the opposite bit
+      if (node[want]) {
+        xor |= 1 << b;
+        node = node[want];
+      } else {
+        node = node[want ^ 1];
+      }
+    }
+    best = Math.max(best, xor);
+  }
+  return best;
+}
+
+console.log(findMaximumXOR([3, 10, 5, 25, 2, 8])); // 28

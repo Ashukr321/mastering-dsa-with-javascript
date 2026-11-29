@@ -11,3 +11,21 @@
  *   Input:  arr = [1,3,5,7,9,11], target = 7
  *   Output: 3 (index)
  */
+
+// Approach 1: Iterative Binary Search
+// Time: O(log n) | Space: O(1)
+function binarySearchIterative(arr, target) {
+  let low = 0;
+  let high = arr.length - 1;
+  while (low <= high) {
+    const mid = low + Math.floor((high - low) / 2);
+    if (arr[mid] === target) return mid;
+    if (arr[mid] < target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}
+
+console.log(binarySearchIterative([1, 3, 5, 7, 9, 11], 7)); // 3
+console.log(binarySearchIterative([1, 3, 5, 7, 9, 11], 4)); // -1
+console.log(binarySearchIterative([], 4)); // -1

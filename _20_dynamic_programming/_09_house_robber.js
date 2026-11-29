@@ -16,3 +16,32 @@
  *   Input:  nums = [2, 7, 9, 3, 1]
  *   Output: 12 (rob houses at index 0, 2, 4: 2 + 9 + 1)
  */
+
+// Approach 1: Memoization
+// Time: O(n) | Space: O(n)
+function robMemo(nums) {
+  const memo = new Map();
+  function best(i) {
+    if (i >= nums.length) return 0;
+    if (memo.has(i)) return memo.get(i);
+    const value = Math.max(best(i + 1), nums[i] + best(i + 2)); // skip vs rob
+    memo.set(i, value);
+    return value;
+  }
+  return best(0);
+}
+
+console.log(robMemo([2, 7, 9, 3, 1])); // 12
+
+// Approach 2: Two Variables
+// Time: O(n) | Space: O(1)
+function rob(nums) {
+  let prev = 0; // best up to house i - 2
+  let curr = 0; // best up to house i - 1
+  for (const money of nums) {
+    [prev, curr] = [curr, Math.max(curr, prev + money)];
+  }
+  return curr;
+}
+
+console.log(rob([2, 7, 9, 3, 1])); // 12

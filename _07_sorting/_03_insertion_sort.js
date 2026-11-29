@@ -12,3 +12,22 @@
  *   Input:  [12, 11, 13, 5, 6]
  *   Output: [5, 6, 11, 12, 13]
  */
+
+// Approach 1: Insertion Sort
+// Time: O(n^2) worst, O(n) nearly sorted | Space: O(1)
+// Shift larger elements of the sorted prefix right, then drop the current element into the gap.
+function insertionSort(input) {
+  const arr = [...input];
+  for (let i = 1; i < arr.length; i++) {
+    const curr = arr[i];
+    let j = i - 1;
+    while (j >= 0 && arr[j] > curr) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = curr;
+  }
+  return arr;
+}
+
+console.log(insertionSort([12, 11, 13, 5, 6])); // [5, 6, 11, 12, 13]

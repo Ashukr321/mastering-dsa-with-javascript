@@ -15,3 +15,37 @@
  *           1
  *   Output: 14
  */
+
+// Approach 1: Recursion
+// Time: O(n) | Space: O(h)
+class TreeNode {
+  constructor(val, left = null, right = null) {
+    this.val = val;
+    this.left = left;
+    this.right = right;
+  }
+}
+
+function sumRecursive(node) {
+  return node ? node.val + sumRecursive(node.left) + sumRecursive(node.right) : 0;
+}
+
+const root = new TreeNode(4, new TreeNode(2, new TreeNode(1)), new TreeNode(7));
+console.log(sumRecursive(root)); // 14
+console.log(sumRecursive(null)); // 0
+
+// Approach 2: Iterative Stack
+// Time: O(n) | Space: O(h)
+function sumIterative(root) {
+  let sum = 0;
+  const stack = root ? [root] : [];
+  while (stack.length) {
+    const node = stack.pop();
+    sum += node.val;
+    if (node.left) stack.push(node.left);
+    if (node.right) stack.push(node.right);
+  }
+  return sum;
+}
+
+console.log(sumIterative(root)); // 14

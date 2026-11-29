@@ -13,3 +13,20 @@
  *   Input:  n = 10 (binary: 1010), position = 1
  *   Output: true (bit at position 1 is set)
  */
+
+// Approach 1: Left Shift Mask
+// Time: O(1) | Space: O(1)
+function isBitSetMask(n, position) {
+  return (n & (1 << position)) !== 0;
+}
+
+console.log(isBitSetMask(10, 1)); // true
+console.log(isBitSetMask(10, 2)); // false
+
+// Approach 2: Right Shift
+// Time: O(1) | Space: O(1)
+function isBitSetShift(n, position) {
+  return ((n >> position) & 1) === 1;
+}
+
+console.log(isBitSetShift(10, 1)); // true

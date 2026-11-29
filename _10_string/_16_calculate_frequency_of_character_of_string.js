@@ -11,3 +11,15 @@
  *   Input:  str = "aabbbc"
  *   Output: { a: 2, b: 3, c: 1 }
  */
+
+// Approach 1: Frequency Map
+// Time: O(n) | Space: O(k) distinct characters
+function charFrequency(str) {
+  const freq = {};
+  for (const ch of str) {
+    freq[ch] = (freq[ch] || 0) + 1;
+  }
+  return freq;
+}
+
+console.log(charFrequency('aabbbc')); // { a: 2, b: 3, c: 1 }

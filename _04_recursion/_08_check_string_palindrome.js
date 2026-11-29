@@ -11,3 +11,26 @@
  *   Input:  str = "madam"
  *   Output: true
  */
+
+// Approach 1: Substring Recursion
+// Time: O(n^2) | Space: O(n^2)
+function isPalindrome(str) {
+  if (str.length <= 1) return true;
+  if (str[0] !== str[str.length - 1]) return false;
+  return isPalindrome(str.slice(1, -1));
+}
+
+console.log(isPalindrome('madam')); // true
+console.log(isPalindrome('hello')); // false
+
+// Approach 2: Index Recursion
+// Time: O(n) | Space: O(n)
+// Compare via indices instead of substrings; ignores case and non-alphanumerics (LeetCode 125).
+function isPalindromeIdx(str) {
+  const s = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const check = (l, r) => (l >= r ? true : s[l] === s[r] && check(l + 1, r - 1));
+  return check(0, s.length - 1);
+}
+
+console.log(isPalindromeIdx('madam')); // true
+console.log(isPalindromeIdx('A man, a plan, a canal: Panama')); // true

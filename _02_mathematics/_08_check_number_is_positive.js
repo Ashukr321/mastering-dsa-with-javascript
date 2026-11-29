@@ -12,3 +12,14 @@
  *   Input:  -5
  *   Output: "Negative"
  */
+
+// Approach 1: Comparison
+// Time: O(1) | Space: O(1)
+function checkSign(n) {
+  if (n > 0) return 'Positive';
+  if (n < 0) return 'Negative';
+  return 'Zero';
+}
+
+console.log(checkSign(-5)); // "Negative"
+console.log(checkSign(0)); // "Zero"

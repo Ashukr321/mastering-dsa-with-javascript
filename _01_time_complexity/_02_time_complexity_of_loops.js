@@ -19,3 +19,21 @@
  *   Input:  for (let i = 1; i < n; i *= 2) { ... constant work ... }
  *   Output: O(log n)
  */
+
+// Approach 1: Iteration Counting
+// Time: O(n) and O(log n) | Space: O(1)
+function linearLoopCount(n) {
+  let count = 0;
+  for (let i = 0; i < n; i++) count++;
+  return count;
+}
+
+// The counter doubles each step, so it reaches n after about log2(n) steps.
+function doublingLoopCount(n) {
+  let count = 0;
+  for (let i = 1; i < n; i *= 2) count++;
+  return count;
+}
+
+console.log(linearLoopCount(1024)); // 1024 -> O(n)
+console.log(doublingLoopCount(1024)); // 10 -> O(log n)

@@ -10,3 +10,24 @@
  *   Input:  [1, 2, 3, 4, 5]
  *   Output: [2, 3, 4, 5, 1]
  */
+
+// Approach 1: Built-in Shift/Push
+// Time: O(n) | Space: O(1)
+function rotateLeftShiftPush(arr) {
+  if (arr.length > 0) arr.push(arr.shift());
+  return arr;
+}
+
+console.log(rotateLeftShiftPush([1, 2, 3, 4, 5])); // [2, 3, 4, 5, 1]
+
+// Approach 2: In-place Shift
+// Time: O(n) | Space: O(1)
+function rotateLeftByOne(arr) {
+  if (arr.length === 0) return arr;
+  const first = arr[0];
+  for (let i = 1; i < arr.length; i++) arr[i - 1] = arr[i];
+  arr[arr.length - 1] = first;
+  return arr;
+}
+
+console.log(rotateLeftByOne([1, 2, 3, 4, 5])); // [2, 3, 4, 5, 1]

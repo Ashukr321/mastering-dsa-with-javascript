@@ -15,3 +15,34 @@
  *   Input:  strs = ["eat", "tea", "tan", "ate", "nat", "bat"]
  *   Output: [["eat","tea","ate"], ["tan","nat"], ["bat"]]
  */
+
+// Approach 1: Sorted Key
+// Time: O(n * k log k) | Space: O(n * k)
+function groupAnagramsSorted(strs) {
+  const groups = new Map();
+  for (const word of strs) {
+    const key = [...word].sort().join('');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(word);
+  }
+  return [...groups.values()];
+}
+
+console.log(JSON.stringify(groupAnagramsSorted(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']))); // [["eat","tea","ate"],["tan","nat"],["bat"]]
+
+// Approach 2: Count Key
+// Time: O(n * k) | Space: O(n * k)
+// Assumes lowercase a-z; the 26 letter counts form the key, avoiding a sort per word.
+function groupAnagramsCount(strs) {
+  const groups = new Map();
+  for (const word of strs) {
+    const count = new Array(26).fill(0);
+    for (const ch of word) count[ch.charCodeAt(0) - 97]++;
+    const key = count.join('#');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(word);
+  }
+  return [...groups.values()];
+}
+
+console.log(JSON.stringify(groupAnagramsCount(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']))); // [["eat","tea","ate"],["tan","nat"],["bat"]]

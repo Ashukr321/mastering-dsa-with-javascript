@@ -10,3 +10,22 @@
  *   Input:  [1, 2, 3, 4, 5]
  *   Output: 15
  */
+
+// Approach 1: Accumulator Loop
+// Time: O(n) | Space: O(1)
+function sumArrayLoop(arr) {
+  let sum = 0;
+  for (const num of arr) sum += num;
+  return sum;
+}
+
+console.log(sumArrayLoop([1, 2, 3, 4, 5])); // 15
+console.log(sumArrayLoop([])); // 0
+
+// Approach 2: Reduce
+// Time: O(n) | Space: O(1)
+function sumArrayReduce(arr) {
+  return arr.reduce((acc, num) => acc + num, 0);
+}
+
+console.log(sumArrayReduce([1, 2, 3, 4, 5])); // 15

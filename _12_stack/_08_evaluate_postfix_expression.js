@@ -17,3 +17,29 @@
  *   Input:  tokens = ["2", "3", "1", "*", "+", "9", "-"]
  *   Output: -4  (2 + (3 * 1) - 9 = -4)
  */
+
+// Approach 1: Stack
+// Time: O(n) | Space: O(n)
+function evalPostfixStack(tokens) {
+  const ops = {
+    "+": (a, b) => a + b,
+    "-": (a, b) => a - b,
+    "*": (a, b) => a * b,
+    "/": (a, b) => Math.trunc(a / b), // integer division toward zero
+  };
+  const stack = [];
+  for (const token of tokens) {
+    if (token in ops) {
+      if (stack.length < 2) throw new Error("Invalid expression");
+      const b = stack.pop(); // right operand is on top
+      const a = stack.pop();
+      stack.push(ops[token](a, b));
+    } else {
+      stack.push(Number(token));
+    }
+  }
+  if (stack.length !== 1) throw new Error("Invalid expression");
+  return stack[0];
+}
+
+console.log(evalPostfixStack(["2", "3", "1", "*", "+", "9", "-"])); // -4

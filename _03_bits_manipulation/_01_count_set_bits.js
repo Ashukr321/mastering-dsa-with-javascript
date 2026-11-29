@@ -13,3 +13,32 @@
  *   Input:  n = 11 (binary: 1011)
  *   Output: 3
  */
+
+// Approach 1: Check Each Bit
+// Time: O(32) | Space: O(1)
+function countSetBitsShift(n) {
+  let count = 0;
+  let x = n >>> 0;
+  while (x !== 0) {
+    count += x & 1;
+    x >>>= 1;
+  }
+  return count;
+}
+
+console.log(countSetBitsShift(11)); // 3
+
+// Approach 2: Brian Kernighan
+// Time: O(number of set bits) | Space: O(1)
+// n & (n - 1) clears the lowest set bit, so the loop runs once per 1 bit.
+function countSetBitsKernighan(n) {
+  let count = 0;
+  let x = n >>> 0;
+  while (x !== 0) {
+    x = (x & (x - 1)) >>> 0;
+    count++;
+  }
+  return count;
+}
+
+console.log(countSetBitsKernighan(11)); // 3

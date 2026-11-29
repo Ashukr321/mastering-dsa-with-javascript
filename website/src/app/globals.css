@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --panel: #f6f6f7;
+  --line: #e4e4e7;
+  --fg: #18181b;
+  --muted: #71717a;
+  --accent: #b45309;
+  --code-bg: #f4f4f5;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --line: #262626;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --accent: #f59e0b;
+  --code-bg: #141414;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Markdown */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-links: var(--accent);
+  --tw-prose-code: var(--fg);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+  --tw-prose-pre-bg: var(--code-bg);
+  --tw-prose-pre-code: var(--fg);
+}
+.prose :where(pre) {
+  border: 1px solid var(--line);
+}
+.prose :where(:not(pre) > code) {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.3rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+  content: none;
+}
+.prose :where(th, td) {
+  white-space: normal;
+}
+
+/* highlight.js tokens (light / dark) */
+.hljs-comment,
+.hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal {
+  color: #cf222e;
+}
+.hljs-string,
+.hljs-regexp {
+  color: #0a3069;
+}
+.hljs-number,
+.hljs-symbol {
+  color: #0550ae;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #8250df;
+}
+.hljs-built_in,
+.hljs-type,
+.hljs-variable.language_ {
+  color: #953800;
+}
+.hljs-attr,
+.hljs-property,
+.hljs-params {
+  color: #24292f;
+}
+.dark .hljs-comment,
+.dark .hljs-quote {
+  color: #8b949e;
+}
+.dark .hljs-keyword,
+.dark .hljs-selector-tag,
+.dark .hljs-literal {
+  color: #ff7b72;
+}
+.dark .hljs-string,
+.dark .hljs-regexp {
+  color: #a5d6ff;
+}
+.dark .hljs-number,
+.dark .hljs-symbol {
+  color: #79c0ff;
+}
+.dark .hljs-title,
+.dark .hljs-title.function_,
+.dark .hljs-section {
+  color: #d2a8ff;
+}
+.dark .hljs-built_in,
+.dark .hljs-type,
+.dark .hljs-variable.language_ {
+  color: #ffa657;
+}
+.dark .hljs-attr,
+.dark .hljs-property,
+.dark .hljs-params {
+  color: #e6edf3;
+}
+
+/* Solution panel code */
+.solution-code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  background: var(--code-bg);
+}

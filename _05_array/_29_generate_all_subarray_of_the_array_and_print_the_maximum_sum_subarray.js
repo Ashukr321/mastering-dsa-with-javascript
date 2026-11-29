@@ -11,3 +11,52 @@
  *   Input:  [1, -2, 3, 4, -1]
  *   Output: 7 (subarray [3,4])
  */
+
+// Approach 1: Generate All Subarrays
+// Time: O(n^3) | Space: O(n^3)
+function allSubarrays(arr) {
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    for (let j = i; j < arr.length; j++) result.push(arr.slice(i, j + 1));
+  }
+  return result;
+}
+
+function maxSubarrayFromAll(arr) {
+  let best = null;
+  let bestSum = -Infinity;
+  for (const sub of allSubarrays(arr)) {
+    const sum = sub.reduce((a, b) => a + b, 0);
+    if (sum > bestSum) {
+      bestSum = sum;
+      best = sub;
+    }
+  }
+  return { sum: bestSum, subarray: best };
+}
+
+console.log(allSubarrays([1, 2, 3])); // [ [1], [1, 2], [1, 2, 3], [2], [2, 3], [3] ]
+console.log(maxSubarrayFromAll([1, -2, 3, 4, -1])); // { sum: 7, subarray: [ 3, 4 ] }
+
+// Approach 2: Running Sum
+// Time: O(n^2) | Space: O(1)
+// Extend each start index one element at a time instead of re-summing every slice.
+function maxSubarrayRunning(arr) {
+  let bestSum = -Infinity;
+  let bestStart = 0;
+  let bestEnd = -1;
+  for (let i = 0; i < arr.length; i++) {
+    let sum = 0;
+    for (let j = i; j < arr.length; j++) {
+      sum += arr[j];
+      if (sum > bestSum) {
+        bestSum = sum;
+        bestStart = i;
+        bestEnd = j;
+      }
+    }
+  }
+  return { sum: bestSum, subarray: arr.slice(bestStart, bestEnd + 1) };
+}
+
+console.log(maxSubarrayRunning([1, -2, 3, 4, -1])); // { sum: 7, subarray: [ 3, 4 ] }

@@ -12,3 +12,13 @@
  *   Input:  2000
  *   Output: true
  */
+
+// Approach 1: Divisibility Rules
+// Time: O(1) | Space: O(1)
+// Divisible by 4, except centuries, unless also divisible by 400.
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+console.log(isLeapYear(2000)); // true
+console.log(isLeapYear(1900)); // false

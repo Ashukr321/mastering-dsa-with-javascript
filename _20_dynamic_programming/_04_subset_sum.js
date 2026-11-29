@@ -15,3 +15,34 @@
  *   Input:  arr = [3, 34, 4, 12, 5, 2], target = 9
  *   Output: true (4 + 5 = 9)
  */
+
+// Approach 1: Recursion
+// Time: O(2^n) | Space: O(n)
+function subsetSumRecursive(arr, target) {
+  function can(i, remaining) {
+    if (remaining === 0) return true;
+    if (i === arr.length || remaining < 0) return false;
+    return can(i + 1, remaining - arr[i]) || can(i + 1, remaining);
+  }
+  return can(0, target);
+}
+
+console.log(subsetSumRecursive([3, 34, 4, 12, 5, 2], 9)); // true
+
+// Approach 2: 1D Boolean DP
+// Time: O(n * target) | Space: O(target)
+function subsetSum(arr, target) {
+  if (target < 0) return false;
+  // dp[s] = some subset of the items seen so far sums to s
+  const dp = new Array(target + 1).fill(false);
+  dp[0] = true;
+  for (const num of arr) {
+    for (let s = target; s >= num; s--) {
+      if (dp[s - num]) dp[s] = true;
+    }
+  }
+  return dp[target];
+}
+
+console.log(subsetSum([3, 34, 4, 12, 5, 2], 9)); // true
+console.log(subsetSum([3, 34, 4, 12, 5, 2], 30)); // false

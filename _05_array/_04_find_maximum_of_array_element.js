@@ -10,3 +10,17 @@
  *   Input:  [3, 7, 2, 9, 4]
  *   Output: 9
  */
+
+// Approach 1: Running Maximum
+// Time: O(n) | Space: O(1)
+function findMax(arr) {
+  if (arr.length === 0) return undefined;
+  let max = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > max) max = arr[i];
+  }
+  return max;
+}
+
+console.log(findMax([3, 7, 2, 9, 4])); // 9
+console.log(findMax([-5, -1, -9])); // -1

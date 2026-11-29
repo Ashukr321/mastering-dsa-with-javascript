@@ -12,3 +12,19 @@
  *   Input:  [64, 25, 12, 22, 11]
  *   Output: [11, 12, 22, 25, 64]
  */
+
+// Approach 1: Selection Sort
+// Time: O(n^2) | Space: O(1), at most n - 1 swaps
+function selectionSort(input) {
+  const arr = [...input];
+  for (let i = 0; i < arr.length - 1; i++) {
+    let min = i;
+    for (let j = i + 1; j < arr.length; j++) {
+      if (arr[j] < arr[min]) min = j;
+    }
+    if (min !== i) [arr[i], arr[min]] = [arr[min], arr[i]];
+  }
+  return arr;
+}
+
+console.log(selectionSort([64, 25, 12, 22, 11])); // [11, 12, 22, 25, 64]

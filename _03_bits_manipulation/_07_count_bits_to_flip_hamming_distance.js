@@ -13,3 +13,30 @@
  *   Input:  a = 4 (0100), b = 14 (1110)
  *   Output: 2
  */
+
+// Approach 1: Compare Each Bit
+// Time: O(32) | Space: O(1)
+function bitsToFlipCompare(a, b) {
+  let count = 0;
+  for (let i = 0; i < 32; i++) {
+    if (((a >> i) & 1) !== ((b >> i) & 1)) count++;
+  }
+  return count;
+}
+
+console.log(bitsToFlipCompare(4, 14)); // 2
+
+// Approach 2: XOR + Kernighan
+// Time: O(number of differing bits) | Space: O(1)
+// a ^ b has a 1 exactly where the bits differ; count those 1s.
+function bitsToFlipXor(a, b) {
+  let x = (a ^ b) >>> 0;
+  let count = 0;
+  while (x !== 0) {
+    x = (x & (x - 1)) >>> 0;
+    count++;
+  }
+  return count;
+}
+
+console.log(bitsToFlipXor(4, 14)); // 2

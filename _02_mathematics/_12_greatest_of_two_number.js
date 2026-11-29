@@ -12,3 +12,11 @@
  *   Input:  a = 10, b = 25
  *   Output: 25
  */
+
+// Approach 1: Comparison
+// Time: O(1) | Space: O(1)
+function greatestOfTwo(a, b) {
+  return a >= b ? a : b;
+}
+
+console.log(greatestOfTwo(10, 25)); // 25

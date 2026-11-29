@@ -19,3 +19,27 @@
  *   Input:  function that swaps elements in place using only a few variables
  *   Output: O(1) space
  */
+
+// Approach 1: O(n) vs O(1) Space
+// Time: O(n) | Space: O(n) and O(1)
+// Allocates a new array of size n -> O(n) extra space.
+function doubledCopy(arr) {
+  const result = new Array(arr.length);
+  for (let i = 0; i < arr.length; i++) result[i] = arr[i] * 2;
+  return result;
+}
+
+// Reverses in place with two index variables -> O(1) extra space.
+function reverseInPlace(arr) {
+  let left = 0;
+  let right = arr.length - 1;
+  while (left < right) {
+    [arr[left], arr[right]] = [arr[right], arr[left]];
+    left++;
+    right--;
+  }
+  return arr;
+}
+
+console.log(doubledCopy([1, 2, 3])); // [2, 4, 6] -> O(n) space
+console.log(reverseInPlace([1, 2, 3, 4])); // [4, 3, 2, 1] -> O(1) space

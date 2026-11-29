@@ -12,3 +12,31 @@
  *   Input:  12
  *   Output: [1, 2, 3, 4, 6, 12]
  */
+
+// Approach 1: Brute Force
+// Time: O(n) | Space: O(1) extra
+function factorsBrute(n) {
+  const result = [];
+  for (let i = 1; i <= n; i++) {
+    if (n % i === 0) result.push(i);
+  }
+  return result;
+}
+
+console.log(factorsBrute(12)); // [1, 2, 3, 4, 6, 12]
+
+// Approach 2: Divisor Pairs
+// Time: O(sqrt n) | Space: O(1) extra
+function factorsSqrt(n) {
+  const small = [];
+  const large = [];
+  for (let i = 1; i * i <= n; i++) {
+    if (n % i === 0) {
+      small.push(i);
+      if (i !== n / i) large.push(n / i);
+    }
+  }
+  return small.concat(large.reverse());
+}
+
+console.log(factorsSqrt(12)); // [1, 2, 3, 4, 6, 12]

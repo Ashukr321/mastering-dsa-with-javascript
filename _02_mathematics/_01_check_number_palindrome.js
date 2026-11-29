@@ -13,3 +13,19 @@
  *   Input:  121
  *   Output: true
  */
+
+
+
+const isPalindrome = (num) => {
+    let str = num.toString();
+    let left = 0;
+    let right = str.length - 1;
+    while (left < right) {
+        if (str[left] !== str[right]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+console.log(isPalindrome(121));

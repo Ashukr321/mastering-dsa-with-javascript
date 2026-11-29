@@ -13,3 +13,31 @@
  *   Input:  x = 2, n = 10
  *   Output: 1024
  */
+
+// Approach 1: Repeated Multiplication
+// Time: O(|n|) | Space: O(1)
+function powerLinear(x, n) {
+  let result = 1;
+  for (let i = 0; i < Math.abs(n); i++) result *= x;
+  return n < 0 ? 1 / result : result;
+}
+
+console.log(powerLinear(2, 10)); // 1024
+
+// Approach 2: Fast Exponentiation
+// Time: O(log n) | Space: O(1)
+// Square the base and halve the exponent; multiply in the base when the current bit is 1.
+function powerFast(x, n) {
+  let exp = Math.abs(n);
+  let base = x;
+  let result = 1;
+  while (exp > 0) {
+    if (exp % 2 === 1) result *= base;
+    base *= base;
+    exp = Math.floor(exp / 2);
+  }
+  return n < 0 ? 1 / result : result;
+}
+
+console.log(powerFast(2, 10)); // 1024
+console.log(powerFast(2, -2)); // 0.25

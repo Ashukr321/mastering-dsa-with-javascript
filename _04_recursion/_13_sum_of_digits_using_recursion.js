@@ -11,3 +11,22 @@
  *   Input:  n = 12345
  *   Output: 15
  */
+
+// Approach 1: Recursion
+// Time: O(d) | Space: O(d), d = number of digits
+function sumDigits(n) {
+  n = Math.abs(n);
+  if (n < 10) return n;
+  return (n % 10) + sumDigits(Math.floor(n / 10));
+}
+
+console.log(sumDigits(12345)); // 15
+
+// Approach 2: Digital Root
+// Time: O(1) | Space: O(1)
+// LeetCode 258: repeating the digit sum until one digit remains equals 1 + (n - 1) % 9.
+function addDigits(n) {
+  return n === 0 ? 0 : 1 + ((n - 1) % 9);
+}
+
+console.log(addDigits(12345)); // 6  (1+2+3+4+5 = 15 -> 1+5 = 6)
