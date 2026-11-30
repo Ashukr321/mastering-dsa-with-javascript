@@ -15,3 +15,30 @@
  *   Input:  candidates = [2, 3, 6, 7], target = 7
  *   Output: [[2,2,3], [7]]
  */
+
+// Approach 1: Backtracking With Pruning
+// Time: O(n^(target/min)) | Space: O(target/min)
+function combinationSum(candidates, target) {
+  const sorted = [...candidates].sort((a, b) => a - b);
+  const result = [];
+  const path = [];
+
+  // `start` keeps each combination non-decreasing, so no duplicates
+  function explore(start, remaining) {
+    if (remaining === 0) {
+      result.push([...path]);
+      return;
+    }
+    for (let i = start; i < sorted.length; i++) {
+      if (sorted[i] > remaining) break; // sorted, so the rest are too big
+      path.push(sorted[i]);
+      explore(i, remaining - sorted[i]); // i, not i + 1: reuse allowed
+      path.pop();
+    }
+  }
+
+  explore(0, target);
+  return result;
+}
+
+console.log(JSON.stringify(combinationSum([2, 3, 6, 7], 7))); // [[2,2,3],[7]]

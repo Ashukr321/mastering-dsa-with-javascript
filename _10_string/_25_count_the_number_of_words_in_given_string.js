@@ -11,3 +11,31 @@
  *   Input:  str = "  Hello   World  "
  *   Output: 2
  */
+
+// Approach 1: Split and Filter
+// Time: O(n) | Space: O(n)
+function countWordsSplit(str) {
+  return str.split(/\s+/).filter(Boolean).length;
+}
+
+console.log(countWordsSplit('  Hello   World  ')); // 2
+
+// Approach 2: Single-pass Counting
+// Time: O(n) | Space: O(1)
+// Count every transition from whitespace into a non-whitespace character.
+function countWordsScan(str) {
+  let count = 0;
+  let inWord = false;
+  for (const ch of str) {
+    if (/\s/.test(ch)) {
+      inWord = false;
+    } else if (!inWord) {
+      inWord = true;
+      count++;
+    }
+  }
+  return count;
+}
+
+console.log(countWordsScan('  Hello   World  ')); // 2
+console.log(countWordsScan('')); // 0

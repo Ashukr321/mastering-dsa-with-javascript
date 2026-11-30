@@ -11,3 +11,23 @@
  *   Input:  str = "banana", char = "a"
  *   Output: "bnn"
  */
+
+// Approach 1: Split and Join
+// Time: O(n) | Space: O(n)
+function removeCharSplit(str, char) {
+  return str.split(char).join('');
+}
+
+console.log(removeCharSplit('banana', 'a')); // "bnn"
+
+// Approach 2: Single-pass Filter
+// Time: O(n) | Space: O(n)
+function removeCharLoop(str, char) {
+  let result = '';
+  for (const ch of str) {
+    if (ch !== char) result += ch;
+  }
+  return result;
+}
+
+console.log(removeCharLoop('banana', 'a')); // "bnn"

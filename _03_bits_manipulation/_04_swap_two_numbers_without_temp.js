@@ -13,3 +13,26 @@
  *   Input:  a = 5, b = 9
  *   Output: a = 9, b = 5
  */
+
+// Approach 1: Arithmetic
+// Time: O(1) | Space: O(1)
+function swapArithmetic(a, b) {
+  a = a + b;
+  b = a - b;
+  a = a - b;
+  return [a, b];
+}
+
+console.log(swapArithmetic(5, 9)); // [9, 5]
+
+// Approach 2: XOR Swap
+// Time: O(1) | Space: O(1)
+// Works on 32-bit integers; b = (a ^ b) ^ b = a, then a = (a ^ b) ^ a = b.
+function swapXor(a, b) {
+  a ^= b;
+  b ^= a;
+  a ^= b;
+  return [a, b];
+}
+
+console.log(swapXor(5, 9)); // [9, 5]

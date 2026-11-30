@@ -10,3 +10,18 @@
  *   Input:  n = 3 disks, source=A, aux=B, dest=C
  *   Output: 7 moves printed, ending with all disks moved from A to C
  */
+
+// Approach 1: Recursion
+// Time: O(2^n) | Space: O(n)
+// Move n-1 disks to aux, move the biggest disk to dest, then move n-1 from aux onto it.
+function towerOfHanoi(n, source, aux, dest, moves = []) {
+  if (n === 0) return moves;
+  towerOfHanoi(n - 1, source, dest, aux, moves);
+  moves.push('Move disk ' + n + ' from ' + source + ' to ' + dest);
+  towerOfHanoi(n - 1, aux, source, dest, moves);
+  return moves;
+}
+
+const hanoiMoves = towerOfHanoi(3, 'A', 'B', 'C');
+hanoiMoves.forEach((m) => console.log(m));
+console.log('Total moves:', hanoiMoves.length); // 7 (= 2^3 - 1)

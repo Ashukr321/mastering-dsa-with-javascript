@@ -12,3 +12,28 @@
  *   Input:  str = "leetcode"
  *   Output: 'l'
  */
+
+// Approach 1: Nested Loops
+// Time: O(n^2) | Space: O(1)
+function firstUniqueCharBrute(str) {
+  for (let i = 0; i < str.length; i++) {
+    if (str.indexOf(str[i]) === str.lastIndexOf(str[i])) return str[i];
+  }
+  return null;
+}
+
+console.log(firstUniqueCharBrute('leetcode')); // 'l'
+
+// Approach 2: Frequency Map
+// Time: O(n) | Space: O(k) distinct characters
+function firstUniqueChar(str) {
+  const freq = new Map();
+  for (const ch of str) freq.set(ch, (freq.get(ch) || 0) + 1);
+  for (const ch of str) {
+    if (freq.get(ch) === 1) return ch;
+  }
+  return null;
+}
+
+console.log(firstUniqueChar('leetcode')); // 'l'
+console.log(firstUniqueChar('aabb')); // null

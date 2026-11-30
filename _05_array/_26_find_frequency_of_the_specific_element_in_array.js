@@ -10,3 +10,16 @@
  *   Input:  arr = [1,2,1,3,1,4], target = 1
  *   Output: 3
  */
+
+// Approach 1: Linear Count
+// Time: O(n) | Space: O(1)
+function countOccurrences(arr, target) {
+  let count = 0;
+  for (const num of arr) {
+    if (num === target) count++;
+  }
+  return count;
+}
+
+console.log(countOccurrences([1, 2, 1, 3, 1, 4], 1)); // 3
+console.log(countOccurrences([1, 2, 1, 3, 1, 4], 9)); // 0

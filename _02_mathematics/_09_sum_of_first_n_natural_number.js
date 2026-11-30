@@ -12,3 +12,21 @@
  *   Input:  n = 5
  *   Output: 15
  */
+
+// Approach 1: Loop
+// Time: O(n) | Space: O(1)
+function sumNaturalLoop(n) {
+  let sum = 0;
+  for (let i = 1; i <= n; i++) sum += i;
+  return sum;
+}
+
+console.log(sumNaturalLoop(5)); // 15
+
+// Approach 2: Gauss Formula
+// Time: O(1) | Space: O(1)
+function sumNaturalFormula(n) {
+  return n < 1 ? 0 : (n * (n + 1)) / 2;
+}
+
+console.log(sumNaturalFormula(5)); // 15

@@ -12,3 +12,28 @@
  *   Input:  s1 = "listen", s2 = "silent"
  *   Output: true
  */
+
+// Approach 1: Sort and Compare
+// Time: O(n log n) | Space: O(n)
+function isAnagramSorted(s1, s2) {
+  if (s1.length !== s2.length) return false;
+  return [...s1].sort().join('') === [...s2].sort().join('');
+}
+
+console.log(isAnagramSorted('listen', 'silent')); // true
+
+// Approach 2: Frequency Map
+// Time: O(n) | Space: O(k) distinct characters
+function isAnagramFrequency(s1, s2) {
+  if (s1.length !== s2.length) return false;
+  const count = {};
+  for (const ch of s1) count[ch] = (count[ch] || 0) + 1;
+  for (const ch of s2) {
+    if (!count[ch]) return false;
+    count[ch]--;
+  }
+  return true;
+}
+
+console.log(isAnagramFrequency('listen', 'silent')); // true
+console.log(isAnagramFrequency('hello', 'world')); // false

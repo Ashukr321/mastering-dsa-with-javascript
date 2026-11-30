@@ -11,3 +11,36 @@
  *   Input:  [1,2,4,5], n = 5
  *   Output: 3
  */
+
+// Approach 1: Hash Set
+// Time: O(n) | Space: O(n)
+function missingNumberSet(arr, n) {
+  const seen = new Set(arr);
+  for (let i = 1; i <= n; i++) {
+    if (!seen.has(i)) return i;
+  }
+  return -1;
+}
+
+console.log(missingNumberSet([1, 2, 4, 5], 5)); // 3
+
+// Approach 2: Gauss Sum
+// Time: O(n) | Space: O(1)
+function missingNumberSum(arr, n) {
+  const expected = (n * (n + 1)) / 2;
+  return expected - arr.reduce((a, b) => a + b, 0);
+}
+
+console.log(missingNumberSum([1, 2, 4, 5], 5)); // 3
+
+// Approach 3: XOR
+// Time: O(n) | Space: O(1)
+function missingNumberXor(arr, n) {
+  // x ^ x = 0, so every present number cancels out and only the missing one remains
+  let xor = 0;
+  for (let i = 1; i <= n; i++) xor ^= i;
+  for (const num of arr) xor ^= num;
+  return xor;
+}
+
+console.log(missingNumberXor([1, 2, 4, 5], 5)); // 3

@@ -10,3 +10,18 @@
  *   Input:  n = 4, power = 2
  *   Output: 30  (1+4+9+16)
  */
+
+// Approach 1: Recursion
+// Time: O(n * p) | Space: O(n + p)
+// Two recursions composed: power(i, p) for each term, and the sum over i = n..1.
+function power(base, exp) {
+  if (exp === 0) return 1;
+  return base * power(base, exp - 1);
+}
+
+function sumOfPowers(n, p) {
+  if (n <= 0) return 0;
+  return power(n, p) + sumOfPowers(n - 1, p);
+}
+
+console.log(sumOfPowers(4, 2)); // 30

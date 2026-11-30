@@ -10,3 +10,14 @@
  *   Input:  arr = [3, 7, 2, 9, 4]
  *   Output: 9
  */
+
+// Approach 1: Index Recursion
+// Time: O(n) | Space: O(n)
+// max(arr[i..]) = larger of arr[i] and max(arr[i+1..]); empty array gives -Infinity like Math.max().
+function findMax(arr, i = 0) {
+  if (i >= arr.length) return -Infinity;
+  return Math.max(arr[i], findMax(arr, i + 1));
+}
+
+console.log(findMax([3, 7, 2, 9, 4])); // 9
+console.log(findMax([-5, -2, -8])); // -2

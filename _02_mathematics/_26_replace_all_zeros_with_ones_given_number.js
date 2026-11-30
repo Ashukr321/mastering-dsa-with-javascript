@@ -12,3 +12,29 @@
  *   Input:  1023
  *   Output: 1123
  */
+
+// Approach 1: String Replace
+// Time: O(d) | Space: O(d)
+function replaceZerosString(num) {
+  return Number(String(num).replaceAll('0', '1'));
+}
+
+console.log(replaceZerosString(1023)); // 1123
+
+// Approach 2: Digit Reconstruction
+// Time: O(d) | Space: O(1)
+function replaceZerosMath(num) {
+  if (num === 0) return 1;
+  let n = Math.abs(num);
+  let result = 0;
+  let place = 1;
+  while (n > 0) {
+    const digit = n % 10;
+    result += (digit === 0 ? 1 : digit) * place;
+    place *= 10;
+    n = Math.floor(n / 10);
+  }
+  return num < 0 ? -result : result;
+}
+
+console.log(replaceZerosMath(1023)); // 1123

@@ -10,3 +10,15 @@
  *   Input:  [10, 20, 30, 40]
  *   Output: 25
  */
+
+// Approach 1: Accumulator
+// Time: O(n) | Space: O(1)
+function average(arr) {
+  if (arr.length === 0) return 0;
+  let sum = 0;
+  for (const num of arr) sum += num;
+  return sum / arr.length;
+}
+
+console.log(average([10, 20, 30, 40])); // 25
+console.log(average([])); // 0

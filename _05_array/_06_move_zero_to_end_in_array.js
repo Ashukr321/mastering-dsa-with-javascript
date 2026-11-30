@@ -11,3 +11,28 @@
  *   Input:  [0, 1, 0, 3, 12]
  *   Output: [1, 3, 12, 0, 0]
  */
+
+// Approach 1: Extra Array
+// Time: O(n) | Space: O(n)
+function moveZerosExtra(nums) {
+  const nonZero = nums.filter((n) => n !== 0);
+  return [...nonZero, ...Array(nums.length - nonZero.length).fill(0)];
+}
+
+console.log(moveZerosExtra([0, 1, 0, 3, 12])); // [1, 3, 12, 0, 0]
+
+// Approach 2: Two Pointers
+// Time: O(n) | Space: O(1)
+function moveZerosInPlace(nums) {
+  // write marks the next slot for a non-zero; swapping keeps relative order
+  let write = 0;
+  for (let read = 0; read < nums.length; read++) {
+    if (nums[read] !== 0) {
+      [nums[write], nums[read]] = [nums[read], nums[write]];
+      write++;
+    }
+  }
+  return nums;
+}
+
+console.log(moveZerosInPlace([0, 1, 0, 3, 12])); // [1, 3, 12, 0, 0]

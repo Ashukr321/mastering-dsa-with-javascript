@@ -10,3 +10,40 @@
  *   Input:  list: 1 -> 2 -> 4 -> null, insertAtPosition(3, index=2)
  *   Output: 1 -> 2 -> 3 -> 4 -> null
  */
+
+// Approach 1: Walk to Previous
+// Time: O(n) | Space: O(1)
+class ListNode {
+  constructor(data, next = null) {
+    this.data = data;
+    this.next = next;
+  }
+}
+
+function buildList(values) {
+  let head = null;
+  for (let i = values.length - 1; i >= 0; i--) head = new ListNode(values[i], head);
+  return head;
+}
+
+function printList(head) {
+  const parts = [];
+  for (let node = head; node; node = node.next) parts.push(node.data);
+  parts.push('null');
+  return parts.join(' -> ');
+}
+
+// index is 0-based; valid range is 0..length. Out-of-range leaves the list unchanged.
+function insertAtPosition(head, data, index) {
+  if (index < 0) return head;
+  if (index === 0) return new ListNode(data, head);
+  let prev = head;
+  for (let i = 0; prev && i < index - 1; i++) prev = prev.next;
+  if (!prev) return head;
+  prev.next = new ListNode(data, prev.next);
+  return head;
+}
+
+console.log(printList(insertAtPosition(buildList([1, 2, 4]), 3, 2))); // 1 -> 2 -> 3 -> 4 -> null
+console.log(printList(insertAtPosition(buildList([1, 2]), 3, 2))); // 1 -> 2 -> 3 -> null
+console.log(printList(insertAtPosition(buildList([1, 2]), 9, 5))); // 1 -> 2 -> null

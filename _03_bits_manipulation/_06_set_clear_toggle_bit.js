@@ -13,3 +13,21 @@
  *   Input:  n = 5 (binary: 0101), position = 1
  *   Output: setBit -> 7 (0111), clearBit -> 5 (0101), toggleBit -> 7 (0111)
  */
+
+// Approach 1: Bit Masks
+// Time: O(1) | Space: O(1)
+function setBit(n, position) {
+  return n | (1 << position);
+}
+
+function clearBit(n, position) {
+  return n & ~(1 << position);
+}
+
+function toggleBit(n, position) {
+  return n ^ (1 << position);
+}
+
+console.log(setBit(5, 1)); // 7
+console.log(clearBit(5, 1)); // 5
+console.log(toggleBit(5, 1)); // 7

@@ -11,3 +11,26 @@
  *   Input:  [1, 2, 3, 2, 1]
  *   Output: true
  */
+
+// Approach 1: Reverse and Compare
+// Time: O(n) | Space: O(n)
+function isPalindromeReverse(arr) {
+  const reversed = [...arr].reverse();
+  return arr.every((val, i) => val === reversed[i]);
+}
+
+console.log(isPalindromeReverse([1, 2, 3, 2, 1])); // true
+
+// Approach 2: Two Pointers
+// Time: O(n) | Space: O(1)
+function isPalindromeTwoPointers(arr) {
+  let left = 0;
+  let right = arr.length - 1;
+  while (left < right) {
+    if (arr[left++] !== arr[right--]) return false;
+  }
+  return true;
+}
+
+console.log(isPalindromeTwoPointers([1, 2, 3, 2, 1])); // true
+console.log(isPalindromeTwoPointers([1, 2, 3])); // false

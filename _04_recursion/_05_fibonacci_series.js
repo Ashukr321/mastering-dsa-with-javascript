@@ -11,3 +11,44 @@
  *   Input:  n = 6
  *   Output: 8  (series: 0, 1, 1, 2, 3, 5, 8)
  */
+
+// Approach 1: Naive Recursion
+// Time: O(2^n) | Space: O(n)
+function fibNaive(n) {
+  if (n <= 1) return n;
+  return fibNaive(n - 1) + fibNaive(n - 2);
+}
+
+console.log(fibNaive(6)); // 8
+
+// Approach 2: Memoization
+// Time: O(n) | Space: O(n)
+// Cache each fib(k) so overlapping subproblems are solved once.
+function fibMemo(n, memo = new Map()) {
+  if (n <= 1) return n;
+  if (memo.has(n)) return memo.get(n);
+  const val = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);
+  memo.set(n, val);
+  return val;
+}
+
+console.log(fibMemo(6)); // 8
+
+// Approach 3: Bottom-up DP
+// Time: O(n) | Space: O(1)
+function fibIterative(n) {
+  if (n <= 1) return n;
+  let prev = 0;
+  let curr = 1;
+  for (let i = 2; i <= n; i++) {
+    [prev, curr] = [curr, prev + curr];
+  }
+  return curr;
+}
+
+function fibSeries(n) {
+  return Array.from({ length: n + 1 }, (_, i) => fibIterative(i));
+}
+
+console.log(fibIterative(6)); // 8
+console.log(fibSeries(6).join(', ')); // 0, 1, 1, 2, 3, 5, 8

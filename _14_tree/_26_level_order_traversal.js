@@ -16,3 +16,52 @@
  *               15   7
  *   Output: [[3], [9, 20], [15, 7]]
  */
+
+// Approach 1: DFS With Depth
+// Time: O(n) | Space: O(h)
+// Pre-order DFS that drops each value into the bucket for its depth.
+class TreeNode {
+  constructor(val, left = null, right = null) {
+    this.val = val;
+    this.left = left;
+    this.right = right;
+  }
+}
+
+function levelOrderDfs(root) {
+  const levels = [];
+  const visit = (node, depth) => {
+    if (!node) return;
+    (levels[depth] ??= []).push(node.val);
+    visit(node.left, depth + 1);
+    visit(node.right, depth + 1);
+  };
+  visit(root, 0);
+  return levels;
+}
+
+const root = new TreeNode(3, new TreeNode(9), new TreeNode(20, new TreeNode(15), new TreeNode(7)));
+console.log(levelOrderDfs(root)); // [[3], [9, 20], [15, 7]]
+
+// Approach 2: BFS Queue
+// Time: O(n) | Space: O(w)
+function levelOrderBfs(root) {
+  const levels = [];
+  const queue = root ? [root] : [];
+  let head = 0;
+  while (head < queue.length) {
+    const levelEnd = queue.length; // everything currently queued is one level
+    const level = [];
+    while (head < levelEnd) {
+      const node = queue[head++];
+      level.push(node.val);
+      if (node.left) queue.push(node.left);
+      if (node.right) queue.push(node.right);
+    }
+    levels.push(level);
+  }
+  return levels;
+}
+
+console.log(levelOrderBfs(root)); // [[3], [9, 20], [15, 7]]
+console.log(levelOrderBfs(null)); // []

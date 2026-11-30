@@ -13,3 +13,25 @@
  *   Input:  nums = [3, 0, 1]
  *   Output: 2
  */
+
+// Approach 1: Sum Formula
+// Time: O(n) | Space: O(1)
+function missingNumberSum(nums) {
+  const n = nums.length;
+  let sum = (n * (n + 1)) / 2;
+  for (const x of nums) sum -= x;
+  return sum;
+}
+
+console.log(missingNumberSum([3, 0, 1])); // 2
+
+// Approach 2: XOR
+// Time: O(n) | Space: O(1)
+// XOR every index 0..n with every value; matched pairs cancel, leaving the missing one.
+function missingNumberXor(nums) {
+  let result = nums.length;
+  for (let i = 0; i < nums.length; i++) result ^= i ^ nums[i];
+  return result;
+}
+
+console.log(missingNumberXor([3, 0, 1])); // 2

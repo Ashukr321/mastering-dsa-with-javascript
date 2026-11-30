@@ -12,3 +12,26 @@
  *   Input:  start = 10, end = 50
  *   Output: [11, 22, 33, 44]
  */
+
+// Approach 1: Reverse Each Number
+// Time: O((end - start) * d) | Space: O(1) extra
+function isPalindromeNumber(num) {
+  if (num < 0) return false;
+  let rev = 0;
+  let n = num;
+  while (n > 0) {
+    rev = rev * 10 + (n % 10);
+    n = Math.floor(n / 10);
+  }
+  return rev === num;
+}
+
+function palindromesInRange(start, end) {
+  const result = [];
+  for (let i = start; i <= end; i++) {
+    if (isPalindromeNumber(i)) result.push(i);
+  }
+  return result;
+}
+
+console.log(palindromesInRange(10, 50)); // [11, 22, 33, 44]

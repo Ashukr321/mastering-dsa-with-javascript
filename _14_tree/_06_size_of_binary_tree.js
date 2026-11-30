@@ -15,3 +15,38 @@
  *           4
  *   Output: 4
  */
+
+// Approach 1: Recursion
+// Time: O(n) | Space: O(h)
+class TreeNode {
+  constructor(val, left = null, right = null) {
+    this.val = val;
+    this.left = left;
+    this.right = right;
+  }
+}
+
+function sizeRecursive(node) {
+  return node ? 1 + sizeRecursive(node.left) + sizeRecursive(node.right) : 0;
+}
+
+const root = new TreeNode(1, new TreeNode(2, new TreeNode(4)), new TreeNode(3));
+console.log(sizeRecursive(root)); // 4
+console.log(sizeRecursive(null)); // 0
+
+// Approach 2: Iterative BFS
+// Time: O(n) | Space: O(w) where w = max width
+function sizeIterative(root) {
+  if (!root) return 0;
+  const queue = [root];
+  let head = 0;
+  while (head < queue.length) {
+    const node = queue[head++];
+    if (node.left) queue.push(node.left);
+    if (node.right) queue.push(node.right);
+  }
+  return queue.length; // every node was enqueued exactly once
+}
+
+console.log(sizeIterative(root)); // 4
+console.log(sizeIterative(null)); // 0

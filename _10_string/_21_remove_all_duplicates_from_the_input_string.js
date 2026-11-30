@@ -12,3 +12,31 @@
  *   Input:  str = "abbaca"
  *   Output: "ca"
  */
+
+// Approach 1: Repeated Scan
+// Time: O(n^2) | Space: O(n)
+function removeDuplicatesRepeated(str) {
+  let prev;
+  let cur = str;
+  do {
+    prev = cur;
+    cur = cur.replace(/(.)\1/g, ''); // drop every adjacent equal pair, then rescan
+  } while (cur !== prev);
+  return cur;
+}
+
+console.log(removeDuplicatesRepeated('abbaca')); // "ca"
+
+// Approach 2: Stack
+// Time: O(n) | Space: O(n)
+function removeDuplicatesStack(str) {
+  const stack = [];
+  for (const ch of str) {
+    if (stack.length && stack[stack.length - 1] === ch) stack.pop();
+    else stack.push(ch);
+  }
+  return stack.join('');
+}
+
+console.log(removeDuplicatesStack('abbaca')); // "ca"
+console.log(removeDuplicatesStack('aa')); // ""

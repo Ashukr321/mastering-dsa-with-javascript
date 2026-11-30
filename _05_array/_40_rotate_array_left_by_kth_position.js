@@ -11,3 +11,36 @@
  *   Input:  nums = [1,2,3,4,5,6,7], k = 2
  *   Output: [3,4,5,6,7,1,2]
  */
+
+// Approach 1: Slice and Concat
+// Time: O(n) | Space: O(n)
+function rotateLeftSlice(nums, k) {
+  if (nums.length === 0) return nums;
+  k %= nums.length;
+  return [...nums.slice(k), ...nums.slice(0, k)];
+}
+
+console.log(rotateLeftSlice([1, 2, 3, 4, 5, 6, 7], 2)); // [3, 4, 5, 6, 7, 1, 2]
+
+// Approach 2: Reversal Algorithm
+// Time: O(n) | Space: O(1)
+function reverseSegment(nums, start, end) {
+  while (start < end) {
+    [nums[start], nums[end]] = [nums[end], nums[start]];
+    start++;
+    end--;
+  }
+}
+
+function rotateLeftReversal(nums, k) {
+  const n = nums.length;
+  if (n === 0) return nums;
+  k %= n;
+  // left rotation: reverse the first k, reverse the rest, then reverse the whole
+  reverseSegment(nums, 0, k - 1);
+  reverseSegment(nums, k, n - 1);
+  reverseSegment(nums, 0, n - 1);
+  return nums;
+}
+
+console.log(rotateLeftReversal([1, 2, 3, 4, 5, 6, 7], 2)); // [3, 4, 5, 6, 7, 1, 2]

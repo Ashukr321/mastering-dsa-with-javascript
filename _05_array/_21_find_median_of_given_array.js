@@ -11,3 +11,16 @@
  *   Input:  [3, 1, 2, 4, 5]
  *   Output: 3
  */
+
+// Approach 1: Sort and Pick Middle
+// Time: O(n log n) | Space: O(n)
+function findMedian(arr) {
+  if (arr.length === 0) return undefined;
+  const sorted = [...arr].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  // even length: average the two middle values
+  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+console.log(findMedian([3, 1, 2, 4, 5])); // 3
+console.log(findMedian([4, 1, 3, 2])); // 2.5

@@ -15,3 +15,21 @@
  *   Input:  greed = [1, 2, 3], cookies = [1, 1]
  *   Output: 1 (only one child can be satisfied with the available cookies)
  */
+
+// Approach 1: Sort and Two Pointers
+// Time: O(n log n + m log m) | Space: O(n + m)
+
+function findContentChildren(greed, cookies) {
+  const g = [...greed].sort((a, b) => a - b);
+  const s = [...cookies].sort((a, b) => a - b);
+  let child = 0;
+  for (let c = 0; c < s.length && child < g.length; c++) {
+    // Smallest cookie that satisfies the least greedy child; too-small cookies are skipped.
+    if (s[c] >= g[child]) child++;
+  }
+  return child;
+}
+
+console.log(findContentChildren([1, 2, 3], [1, 1])); // 1
+console.log(findContentChildren([1, 2], [1, 2, 3])); // 2
+console.log(findContentChildren([], [1])); // 0

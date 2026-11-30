@@ -16,3 +16,30 @@
  *   Input:  [[1,2,3],[2,5,6],[3,6,9]]
  *   Output: true
  */
+
+// Approach 1: Build Transpose
+// Time: O(n^2) | Space: O(n^2)
+function isSymmetricWithTranspose(matrix) {
+  const n = matrix.length;
+  if (matrix.some((row) => row.length !== n)) return false;
+  const t = matrix.map((_, j) => matrix.map((row) => row[j]));
+  return matrix.every((row, i) => row.every((v, j) => v === t[i][j]));
+}
+
+console.log(isSymmetricWithTranspose([[1, 2, 3], [2, 5, 6], [3, 6, 9]])); // true
+
+// Approach 2: Compare Upper Triangle
+// Time: O(n^2) | Space: O(1)
+function isSymmetric(matrix) {
+  const n = matrix.length;
+  if (matrix.some((row) => row.length !== n)) return false;
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      if (matrix[i][j] !== matrix[j][i]) return false;
+    }
+  }
+  return true;
+}
+
+console.log(isSymmetric([[1, 2, 3], [2, 5, 6], [3, 6, 9]])); // true
+console.log(isSymmetric([[1, 2], [3, 4]])); // false

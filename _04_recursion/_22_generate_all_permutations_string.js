@@ -11,3 +11,35 @@
  *   Input:  str = "abc"
  *   Output: ["abc","acb","bac","bca","cab","cba"]
  */
+
+// Approach 1: Backtracking
+// Time: O(n * n!) | Space: O(n)
+// Choose an unused char, explore, then unchoose. Sorting + skipping repeats avoids duplicate output.
+function permutations(str) {
+  const chars = [...str].sort();
+  const used = new Array(chars.length).fill(false);
+  const result = [];
+  const path = [];
+
+  function backtrack() {
+    if (path.length === chars.length) {
+      result.push(path.join(''));
+      return;
+    }
+    for (let i = 0; i < chars.length; i++) {
+      if (used[i]) continue;
+      if (i > 0 && chars[i] === chars[i - 1] && !used[i - 1]) continue;
+      used[i] = true;
+      path.push(chars[i]);
+      backtrack();
+      path.pop();
+      used[i] = false;
+    }
+  }
+
+  backtrack();
+  return result;
+}
+
+console.log(permutations('abc')); // ["abc","acb","bac","bca","cab","cba"]
+console.log(permutations('aab')); // ["aab","aba","baa"]

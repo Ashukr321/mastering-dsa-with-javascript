@@ -12,3 +12,21 @@
  *   Input:  8435
  *   Output: { max: 8, min: 3 }
  */
+
+// Approach 1: Digit Extraction
+// Time: O(d) | Space: O(1)
+function maxMinDigits(num) {
+  let n = Math.abs(num);
+  let max = n % 10;
+  let min = n % 10;
+  while (n > 0) {
+    const digit = n % 10;
+    if (digit > max) max = digit;
+    if (digit < min) min = digit;
+    n = Math.floor(n / 10);
+  }
+  return { max, min };
+}
+
+console.log(maxMinDigits(8435)); // { max: 8, min: 3 }
+console.log(maxMinDigits(0)); // { max: 0, min: 0 }

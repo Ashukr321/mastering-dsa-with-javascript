@@ -10,3 +10,14 @@
  *   Input:  arr = [3, 7, 2, 9, 4]
  *   Output: 2
  */
+
+// Approach 1: Index Recursion
+// Time: O(n) | Space: O(n)
+// min(arr[i..]) = smaller of arr[i] and min(arr[i+1..]); empty array gives Infinity like Math.min().
+function findMin(arr, i = 0) {
+  if (i >= arr.length) return Infinity;
+  return Math.min(arr[i], findMin(arr, i + 1));
+}
+
+console.log(findMin([3, 7, 2, 9, 4])); // 2
+console.log(findMin([-5, -2, -8])); // -8

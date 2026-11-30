@@ -10,3 +10,15 @@
  *   Input:  n = 5
  *   Output: 1 2 3 4 5
  */
+
+// Approach 1: Recursion
+// Time: O(n) | Space: O(n)
+// Recurse down to the base case first; collect the value while the stack unwinds.
+function printAscending(n, out = []) {
+  if (n <= 0) return out;
+  printAscending(n - 1, out);
+  out.push(n);
+  return out;
+}
+
+console.log(printAscending(5).join(' ')); // 1 2 3 4 5

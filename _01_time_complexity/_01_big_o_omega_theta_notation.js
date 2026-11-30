@@ -18,3 +18,23 @@
  *   Input:  function that loops once over an array of n elements
  *   Output: O(n) upper bound, Omega(n) lower bound, Theta(n) tight bound
  */
+
+// Approach 1: Counting Operations
+// Time: O(n) | Space: O(1)
+// A single pass touches every element once in every case, so best (Omega),
+// worst (O) and tight (Theta) bounds all equal n.
+function sumArrayCountingOps(arr) {
+  let ops = 0;
+  let sum = 0;
+  for (let i = 0; i < arr.length; i++) {
+    sum += arr[i];
+    ops++;
+  }
+  return { sum, ops };
+}
+
+for (const n of [10, 100, 1000]) {
+  const arr = Array.from({ length: n }, (_, i) => i);
+  const { ops } = sumArrayCountingOps(arr);
+  console.log(`n = ${n}, ops = ${ops}`); // ops grows exactly with n -> O(n), Omega(n), Theta(n)
+}

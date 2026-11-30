@@ -12,3 +12,25 @@
  *   Input:  25
  *   Output: true (25^2 = 625, ends with 25)
  */
+
+// Approach 1: String Suffix
+// Time: O(d) | Space: O(d)
+function isAutomorphicString(n) {
+  if (n < 0) return false;
+  return String(n * n).endsWith(String(n));
+}
+
+console.log(isAutomorphicString(25)); // true
+
+// Approach 2: Modulo Comparison
+// Time: O(d) | Space: O(1)
+// Compare n with the last d digits of n^2, where d is the digit count of n.
+function isAutomorphicMath(n) {
+  if (n < 0) return false;
+  let mod = 10;
+  while (mod <= n) mod *= 10;
+  return (n * n) % mod === n;
+}
+
+console.log(isAutomorphicMath(25)); // true
+console.log(isAutomorphicMath(7)); // false

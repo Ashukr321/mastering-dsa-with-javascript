@@ -10,3 +10,16 @@
  *   Input:  n = 4
  *   Output: 10
  */
+
+// Approach 1: Accumulator Recursion
+// Time: O(n) | Space: O(n)
+// Carry the running total down; print once at the base case.
+function printSum(n, acc = 0) {
+  if (n <= 0) {
+    console.log(acc);
+    return acc;
+  }
+  return printSum(n - 1, acc + n);
+}
+
+printSum(4); // 10

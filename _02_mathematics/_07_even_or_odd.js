@@ -12,3 +12,21 @@
  *   Input:  7
  *   Output: "Odd"
  */
+
+// Approach 1: Modulo
+// Time: O(1) | Space: O(1)
+// `% 2` is -1 for negative odd numbers in JS, so compare against 0.
+function evenOrOddModulo(n) {
+  return n % 2 === 0 ? 'Even' : 'Odd';
+}
+
+console.log(evenOrOddModulo(7)); // "Odd"
+console.log(evenOrOddModulo(-3)); // "Odd"
+
+// Approach 2: Bitwise AND
+// Time: O(1) | Space: O(1)
+function evenOrOddBitwise(n) {
+  return (n & 1) === 0 ? 'Even' : 'Odd';
+}
+
+console.log(evenOrOddBitwise(7)); // "Odd"

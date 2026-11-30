@@ -15,3 +15,38 @@
  *           1
  *   Output: 1
  */
+
+// Approach 1: Full Traversal
+// Time: O(n) | Space: O(h)
+// Works on any binary tree, but ignores the BST ordering.
+class TreeNode {
+  constructor(val, left = null, right = null) {
+    this.val = val;
+    this.left = left;
+    this.right = right;
+  }
+}
+
+function minNodeTraversal(node) {
+  if (!node) return null;
+  let best = node;
+  for (const child of [minNodeTraversal(node.left), minNodeTraversal(node.right)]) {
+    if (child && child.val < best.val) best = child;
+  }
+  return best;
+}
+
+const root = new TreeNode(8, new TreeNode(3, new TreeNode(1)), new TreeNode(10));
+console.log(minNodeTraversal(root).val); // 1
+
+// Approach 2: Leftmost Descent
+// Time: O(h) | Space: O(1)
+function minNodeBst(root) {
+  if (!root) return null;
+  let node = root;
+  while (node.left) node = node.left;
+  return node;
+}
+
+console.log(minNodeBst(root).val); // 1
+console.log(minNodeBst(null)); // null

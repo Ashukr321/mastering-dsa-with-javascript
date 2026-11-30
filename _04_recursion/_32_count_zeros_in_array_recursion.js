@@ -10,3 +10,12 @@
  *   Input:  arr = [0, 4, 0, 0, 7, 2]
  *   Output: 3
  */
+
+// Approach 1: Index Recursion
+// Time: O(n) | Space: O(n)
+function countZeros(arr, i = 0) {
+  if (i >= arr.length) return 0;
+  return (arr[i] === 0 ? 1 : 0) + countZeros(arr, i + 1);
+}
+
+console.log(countZeros([0, 4, 0, 0, 7, 2])); // 3

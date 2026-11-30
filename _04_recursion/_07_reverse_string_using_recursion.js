@@ -11,3 +11,24 @@
  *   Input:  str = "hello"
  *   Output: "olleh"
  */
+
+// Approach 1: Substring Recursion
+// Time: O(n^2) | Space: O(n^2)
+// reverse("hello") = reverse("ello") + "h"; slicing copies the string each call.
+function reverseString(str) {
+  if (str.length <= 1) return str;
+  return reverseString(str.slice(1)) + str[0];
+}
+
+console.log(reverseString('hello')); // "olleh"
+
+// Approach 2: Two Pointers
+// Time: O(n) | Space: O(n)
+// LeetCode 344 style: swap ends of a char array in place and recurse inward.
+function reverseCharsInPlace(chars, left = 0, right = chars.length - 1) {
+  if (left >= right) return chars;
+  [chars[left], chars[right]] = [chars[right], chars[left]];
+  return reverseCharsInPlace(chars, left + 1, right - 1);
+}
+
+console.log(reverseCharsInPlace([...'hello']).join('')); // "olleh"

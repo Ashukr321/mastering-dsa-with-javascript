@@ -12,3 +12,28 @@
  *   Input:  str = "racecar"
  *   Output: true
  */
+
+// Approach 1: Reverse and Compare
+// Time: O(n) | Space: O(n)
+function isPalindromeReverse(str) {
+  return str === [...str].reverse().join('');
+}
+
+console.log(isPalindromeReverse('racecar')); // true
+
+// Approach 2: Two Pointers
+// Time: O(n) | Space: O(1)
+function isPalindromeTwoPointers(str) {
+  let left = 0;
+  let right = str.length - 1;
+  while (left < right) {
+    if (str[left] !== str[right]) return false;
+    left++;
+    right--;
+  }
+  return true;
+}
+
+console.log(isPalindromeTwoPointers('racecar')); // true
+console.log(isPalindromeTwoPointers('hello')); // false
+console.log(isPalindromeTwoPointers('')); // true

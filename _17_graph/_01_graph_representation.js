@@ -18,3 +18,36 @@
  *   Output: adjacencyList = { 0: [1,2], 1: [0,2], 2: [0,1,3], 3: [2] }
  *           adjacencyMatrix = [[0,1,1,0],[1,0,1,0],[1,1,0,1],[0,0,1,0]]
  */
+
+// Approach 1: Adjacency List
+// Time: O(V + E) build, O(deg) edge check | Space: O(V + E)
+
+function buildAdjacencyList(V, edges) {
+  const adj = {};
+  for (let v = 0; v < V; v++) adj[v] = [];
+  for (const [u, v] of edges) {
+    adj[u].push(v);
+    adj[v].push(u); // undirected
+  }
+  return adj;
+}
+
+const adjList = buildAdjacencyList(4, [[0, 1], [0, 2], [1, 2], [2, 3]]);
+console.log(JSON.stringify(adjList)); // {"0":[1,2],"1":[0,2],"2":[0,1,3],"3":[2]}
+console.log(adjList[0].includes(3)); // false
+
+// Approach 2: Adjacency Matrix
+// Time: O(V^2) build, O(1) edge check | Space: O(V^2)
+
+function buildAdjacencyMatrix(V, edges) {
+  const matrix = Array.from({ length: V }, () => new Array(V).fill(0));
+  for (const [u, v] of edges) {
+    matrix[u][v] = 1;
+    matrix[v][u] = 1;
+  }
+  return matrix;
+}
+
+const adjMatrix = buildAdjacencyMatrix(4, [[0, 1], [0, 2], [1, 2], [2, 3]]);
+console.log(JSON.stringify(adjMatrix)); // [[0,1,1,0],[1,0,1,0],[1,1,0,1],[0,0,1,0]]
+console.log(adjMatrix[2][3] === 1); // true

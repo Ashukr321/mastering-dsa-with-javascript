@@ -16,3 +16,53 @@
  *   Input:  push(1), push(2), push(3), pop()
  *   Output: 3 removed, list head now points to node(2) -> node(1) -> null
  */
+
+// Approach 1: Linked List Stack
+// Time: O(1) per op | Space: O(n)
+class StackNode {
+  constructor(value, next = null) {
+    this.value = value;
+    this.next = next;
+  }
+}
+
+class LinkedListStack {
+  constructor() {
+    this.head = null; // head is the top
+    this.length = 0;
+  }
+
+  push(value) {
+    this.head = new StackNode(value, this.head);
+    this.length++;
+  }
+
+  pop() {
+    if (this.isEmpty()) throw new Error("Stack underflow");
+    const { value } = this.head;
+    this.head = this.head.next;
+    this.length--;
+    return value;
+  }
+
+  peek() {
+    return this.head ? this.head.value : undefined;
+  }
+
+  isEmpty() {
+    return this.head === null;
+  }
+
+  toString() {
+    const parts = [];
+    for (let node = this.head; node; node = node.next) parts.push(`node(${node.value})`);
+    return [...parts, "null"].join(" -> ");
+  }
+}
+
+const listStack = new LinkedListStack();
+listStack.push(1);
+listStack.push(2);
+listStack.push(3);
+console.log(listStack.pop()); // 3
+console.log(listStack.toString()); // node(2) -> node(1) -> null

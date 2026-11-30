@@ -16,3 +16,29 @@
  *   Input:  stack (top -> bottom) = [3, 2, 1]
  *   Output: stack (top -> bottom) = [1, 2, 3]
  */
+
+// Approach 1: Recursion
+// Time: O(n^2) | Space: O(n) call stack
+// Array end = top of stack.
+function insertAtBottom(stack, value) {
+  if (stack.length === 0) {
+    stack.push(value);
+    return;
+  }
+  const top = stack.pop();
+  insertAtBottom(stack, value);
+  stack.push(top);
+}
+
+function reverseStackRecursive(stack) {
+  if (stack.length === 0) return stack;
+  const top = stack.pop();
+  reverseStackRecursive(stack);
+  insertAtBottom(stack, top);
+  return stack;
+}
+
+// top -> bottom [3, 2, 1] is the array [1, 2, 3] (top at the end)
+const toReverse = [1, 2, 3];
+reverseStackRecursive(toReverse);
+console.log([...toReverse].reverse()); // [1, 2, 3] (top -> bottom)

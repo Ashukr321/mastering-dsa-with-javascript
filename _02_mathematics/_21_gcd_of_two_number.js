@@ -14,3 +14,29 @@
  *   Input:  a = 48, b = 18
  *   Output: 6
  */
+
+// Approach 1: Brute Force
+// Time: O(min(a, b)) | Space: O(1)
+function gcdBrute(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  if (a === 0 || b === 0) return a + b;
+  for (let i = Math.min(a, b); i > 1; i--) {
+    if (a % i === 0 && b % i === 0) return i;
+  }
+  return 1;
+}
+
+console.log(gcdBrute(48, 18)); // 6
+
+// Approach 2: Euclidean Algorithm
+// Time: O(log min(a, b)) | Space: O(1)
+// gcd(a, b) = gcd(b, a % b) until the remainder is 0.
+function gcdEuclid(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b !== 0) [a, b] = [b, a % b];
+  return a;
+}
+
+console.log(gcdEuclid(48, 18)); // 6

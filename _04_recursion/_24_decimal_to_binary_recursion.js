@@ -10,3 +10,15 @@
  *   Input:  n = 22
  *   Output: "10110"
  */
+
+// Approach 1: Recursion
+// Time: O(log n) | Space: O(log n)
+// binary(n) = binary(n / 2) followed by n % 2.
+function toBinary(n) {
+  if (n < 0) return '-' + toBinary(-n);
+  if (n < 2) return String(n);
+  return toBinary(Math.floor(n / 2)) + (n % 2);
+}
+
+console.log(toBinary(22)); // "10110"
+console.log(toBinary(0)); // "0"

@@ -15,3 +15,28 @@
  *   Input:  graph = { 0: [1,2], 1: [0,3], 2: [0,3], 3: [1,2] }, start = 0
  *   Output: [0, 1, 2, 3]
  */
+
+// Approach 1: Queue BFS
+// Time: O(V + E) | Space: O(V)
+
+function bfs(graph, start) {
+  if (!(start in graph)) return [];
+  const order = [];
+  const visited = new Set([start]);
+  const queue = [start];
+  let head = 0; // index pointer avoids O(n) Array.shift
+  while (head < queue.length) {
+    const node = queue[head++];
+    order.push(node);
+    for (const next of graph[node] || []) {
+      if (!visited.has(next)) {
+        visited.add(next); // mark on enqueue so a node is never queued twice
+        queue.push(next);
+      }
+    }
+  }
+  return order;
+}
+
+console.log(bfs({ 0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2] }, 0)); // [0, 1, 2, 3]
+console.log(bfs({}, 0)); // []

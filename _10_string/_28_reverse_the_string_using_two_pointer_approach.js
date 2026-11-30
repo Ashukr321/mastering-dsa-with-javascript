@@ -12,3 +12,19 @@
  *   Input:  chars = ['h','e','l','l','o']
  *   Output: ['o','l','l','e','h']
  */
+
+// Approach 1: Two Pointers
+// Time: O(n) | Space: O(1)
+function reverseCharsInPlace(chars) {
+  let left = 0;
+  let right = chars.length - 1;
+  while (left < right) {
+    [chars[left], chars[right]] = [chars[right], chars[left]];
+    left++;
+    right--;
+  }
+  return chars;
+}
+
+console.log(reverseCharsInPlace(['h', 'e', 'l', 'l', 'o'])); // ['o','l','l','e','h']
+console.log(reverseCharsInPlace([])); // []

@@ -13,3 +13,21 @@
  *   Input:  nums = [1, 2, 3]
  *   Output: [[], [1], [2], [1,2], [3], [1,3], [2,3], [1,2,3]]
  */
+
+// Approach 1: Bitmask Enumeration
+// Time: O(n * 2^n) | Space: O(n * 2^n) for the output
+// Each mask from 0 to 2^n - 1 picks element i when bit i is set.
+function subsetsBitmask(nums) {
+  const n = nums.length;
+  const result = [];
+  for (let mask = 0; mask < 1 << n; mask++) {
+    const subset = [];
+    for (let i = 0; i < n; i++) {
+      if (mask & (1 << i)) subset.push(nums[i]);
+    }
+    result.push(subset);
+  }
+  return result;
+}
+
+console.log(JSON.stringify(subsetsBitmask([1, 2, 3]))); // [[],[1],[2],[1,2],[3],[1,3],[2,3],[1,2,3]]

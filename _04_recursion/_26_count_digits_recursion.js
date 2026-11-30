@@ -10,3 +10,14 @@
  *   Input:  n = 98765
  *   Output: 5
  */
+
+// Approach 1: Recursion
+// Time: O(d) | Space: O(d)
+function countDigits(n) {
+  n = Math.abs(n);
+  if (n < 10) return 1;
+  return 1 + countDigits(Math.floor(n / 10));
+}
+
+console.log(countDigits(98765)); // 5
+console.log(countDigits(0)); // 1

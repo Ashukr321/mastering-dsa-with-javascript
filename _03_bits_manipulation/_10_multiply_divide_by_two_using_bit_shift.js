@@ -14,3 +14,18 @@
  *   Input:  n = 18
  *   Output: multiply -> 36, divide -> 9
  */
+
+// Approach 1: Bit Shifts
+// Time: O(1) | Space: O(1)
+// << 1 doubles; >> 1 halves and floors toward negative infinity (32-bit ints only).
+function multiplyByTwo(n) {
+  return n << 1;
+}
+
+function divideByTwo(n) {
+  return n >> 1;
+}
+
+console.log(multiplyByTwo(18)); // 36
+console.log(divideByTwo(18)); // 9
+console.log(divideByTwo(-7)); // -4

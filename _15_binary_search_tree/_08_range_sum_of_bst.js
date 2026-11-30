@@ -16,3 +16,49 @@
  *   Input:  root = [10,5,15,3,7,null,18], low = 7, high = 15
  *   Output: 32  (7 + 10 + 15)
  */
+
+// Approach 1: Full Traversal
+// Time: O(n) | Space: O(h)
+
+class TreeNode {
+  constructor(val, left = null, right = null) {
+    this.val = val;
+    this.left = left;
+    this.right = right;
+  }
+}
+
+function buildTree(values) {
+  if (!values.length || values[0] === null) return null;
+  const root = new TreeNode(values[0]);
+  const queue = [root];
+  let i = 1;
+  while (i < values.length) {
+    const node = queue.shift();
+    if (i < values.length && values[i] !== null) queue.push((node.left = new TreeNode(values[i])));
+    i++;
+    if (i < values.length && values[i] !== null) queue.push((node.right = new TreeNode(values[i])));
+    i++;
+  }
+  return root;
+}
+
+function rangeSumFull(root, low, high) {
+  if (!root) return 0;
+  const self = root.val >= low && root.val <= high ? root.val : 0;
+  return self + rangeSumFull(root.left, low, high) + rangeSumFull(root.right, low, high);
+}
+
+console.log(rangeSumFull(buildTree([10, 5, 15, 3, 7, null, 18]), 7, 15)); // 32
+
+// Approach 2: Pruned Traversal
+// Time: O(h + m), m = nodes in range | Space: O(h)
+
+function rangeSumPruned(root, low, high) {
+  if (!root) return 0;
+  if (root.val < low) return rangeSumPruned(root.right, low, high);
+  if (root.val > high) return rangeSumPruned(root.left, low, high);
+  return root.val + rangeSumPruned(root.left, low, high) + rangeSumPruned(root.right, low, high);
+}
+
+console.log(rangeSumPruned(buildTree([10, 5, 15, 3, 7, null, 18]), 7, 15)); // 32

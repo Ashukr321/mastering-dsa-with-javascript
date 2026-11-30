@@ -21,3 +21,36 @@
  *   Input:  s = "{[(])}"
  *   Output: false (brackets are mismatched/interleaved)
  */
+
+// Approach 1: Repeated Replace
+// Time: O(n^2) | Space: O(n)
+// Keep deleting innermost "()", "{}", "[]" pairs; a valid string shrinks to "".
+function isValidReplace(s) {
+  let prev;
+  do {
+    prev = s;
+    s = s.replace(/\(\)|\{\}|\[\]/g, "");
+  } while (s !== prev);
+  return s.length === 0;
+}
+
+console.log(isValidReplace("{[()]}")); // true
+console.log(isValidReplace("{[(])}")); // false
+
+// Approach 2: Stack
+// Time: O(n) | Space: O(n)
+function isValidStack(s) {
+  const pairs = { ")": "(", "]": "[", "}": "{" };
+  const stack = [];
+  for (const ch of s) {
+    if (ch in pairs) {
+      if (stack.pop() !== pairs[ch]) return false;
+    } else {
+      stack.push(ch);
+    }
+  }
+  return stack.length === 0;
+}
+
+console.log(isValidStack("{[()]}")); // true
+console.log(isValidStack("{[(])}")); // false

@@ -12,3 +12,12 @@
  *   Input:  r = 3
  *   Output: 28.27 (approximately)
  */
+
+// Approach 1: Formula
+// Time: O(1) | Space: O(1)
+function circleArea(r) {
+  if (r < 0) throw new Error('Radius cannot be negative');
+  return Math.PI * r * r;
+}
+
+console.log(circleArea(3).toFixed(2)); // "28.27"

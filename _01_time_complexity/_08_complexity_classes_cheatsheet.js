@@ -24,3 +24,21 @@
  *   Output: Growth order (fastest to slowest):
  *           O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(n^3) < O(2^n)
  */
+
+// Approach 1: Growth Table
+// Time: O(1) per cell | Space: O(1)
+const complexityClasses = [
+  ['O(1)', () => 1],
+  ['O(log n)', (n) => Math.log2(n)],
+  ['O(n)', (n) => n],
+  ['O(n log n)', (n) => n * Math.log2(n)],
+  ['O(n^2)', (n) => n ** 2],
+  ['O(n^3)', (n) => n ** 3],
+  ['O(2^n)', (n) => 2 ** n],
+];
+
+for (const [name, f] of complexityClasses) {
+  const row = [8, 16, 32].map((n) => Math.round(f(n)));
+  console.log(name.padEnd(11), row.join('\t'));
+}
+// O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(n^3) < O(2^n)

@@ -12,3 +12,26 @@
  *   Input:  str = "hello world", sub = "world"
  *   Output: 6
  */
+
+// Approach 1: Brute Force
+// Time: O(n * m) | Space: O(1)
+function findSubstring(str, sub) {
+  if (sub.length === 0) return 0;
+  for (let i = 0; i + sub.length <= str.length; i++) {
+    let j = 0;
+    while (j < sub.length && str[i + j] === sub[j]) j++;
+    if (j === sub.length) return i;
+  }
+  return -1;
+}
+
+console.log(findSubstring('hello world', 'world')); // 6
+console.log(findSubstring('hello world', 'xyz')); // -1
+
+// Approach 2: Built-in indexOf
+// Time: O(n * m) | Space: O(1)
+function findSubstringBuiltIn(str, sub) {
+  return str.indexOf(sub);
+}
+
+console.log(findSubstringBuiltIn('hello world', 'world')); // 6

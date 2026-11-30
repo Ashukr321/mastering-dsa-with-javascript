@@ -10,3 +10,14 @@
  *   Input:  n = 987
  *   Output: 24
  */
+
+// Approach 1: Tail Recursion
+// Time: O(d) | Space: O(d), d = number of digits (V8 does not do tail-call optimization)
+// The recursive call is the last operation; the running total lives in acc.
+function sumDigitsTail(n, acc = 0) {
+  n = Math.abs(n);
+  if (n === 0) return acc;
+  return sumDigitsTail(Math.floor(n / 10), acc + (n % 10));
+}
+
+console.log(sumDigitsTail(987)); // 24

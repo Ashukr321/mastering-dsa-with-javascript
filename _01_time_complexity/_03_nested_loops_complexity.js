@@ -19,3 +19,24 @@
  *   Input:  for (i = 0; i < n; i++) { for (j = 0; j < m; j++) { ... } }
  *   Output: O(n * m)
  */
+
+// Approach 1: Iteration Counting
+// Time: O(n^2) and O(n * m) | Space: O(1)
+function squareNestedCount(n) {
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) count++;
+  }
+  return count;
+}
+
+function rectNestedCount(n, m) {
+  let count = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < m; j++) count++;
+  }
+  return count;
+}
+
+console.log(squareNestedCount(10)); // 100 -> O(n^2)
+console.log(rectNestedCount(10, 5)); // 50 -> O(n * m)

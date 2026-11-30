@@ -11,3 +11,26 @@
  *   Input:  x = 2, n = 10
  *   Output: 1024
  */
+
+// Approach 1: Naive Recursion
+// Time: O(n) | Space: O(n)
+function powNaive(x, n) {
+  if (n < 0) return 1 / powNaive(x, -n);
+  if (n === 0) return 1;
+  return x * powNaive(x, n - 1);
+}
+
+console.log(powNaive(2, 10)); // 1024
+
+// Approach 2: Fast Power
+// Time: O(log n) | Space: O(log n)
+// x^n = (x^(n/2))^2, times one extra x when n is odd.
+function powFast(x, n) {
+  if (n < 0) return 1 / powFast(x, -n);
+  if (n === 0) return 1;
+  const half = powFast(x, Math.floor(n / 2));
+  return n % 2 === 0 ? half * half : half * half * x;
+}
+
+console.log(powFast(2, 10)); // 1024
+console.log(powFast(2, -2)); // 0.25

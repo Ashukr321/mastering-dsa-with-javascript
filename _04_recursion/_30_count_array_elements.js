@@ -10,3 +10,14 @@
  *   Input:  arr = [10, 20, 30, 40]
  *   Output: 4
  */
+
+// Approach 1: Index Recursion
+// Time: O(n) | Space: O(n)
+// Move an index forward instead of slicing, so no sub-arrays are created.
+function countByIndex(arr, i = 0) {
+  if (i >= arr.length) return 0;
+  return 1 + countByIndex(arr, i + 1);
+}
+
+console.log(countByIndex([10, 20, 30, 40])); // 4
+console.log(countByIndex([])); // 0

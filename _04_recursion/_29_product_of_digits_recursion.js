@@ -10,3 +10,15 @@
  *   Input:  n = 234
  *   Output: 24  (2*3*4)
  */
+
+// Approach 1: Recursion
+// Time: O(d) | Space: O(d)
+// Base case is the last single digit itself (not 0), so the product is not zeroed out.
+function productDigits(n) {
+  n = Math.abs(n);
+  if (n < 10) return n;
+  return (n % 10) * productDigits(Math.floor(n / 10));
+}
+
+console.log(productDigits(234)); // 24
+console.log(productDigits(7)); // 7

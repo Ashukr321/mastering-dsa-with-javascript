@@ -11,3 +11,47 @@
  *   Input:  [12, 34, 54, 2, 3]
  *   Output: [2, 3, 12, 34, 54]
  */
+
+// Approach 1: Gap Halving
+// Time: O(n^2) worst | Space: O(1)
+// Gapped insertion sort with gaps n/2, n/4, ..., 1; the final gap-1 pass is plain insertion sort.
+function shellSort(input) {
+  const arr = [...input];
+  for (let gap = Math.floor(arr.length / 2); gap > 0; gap = Math.floor(gap / 2)) {
+    for (let i = gap; i < arr.length; i++) {
+      const curr = arr[i];
+      let j = i;
+      while (j >= gap && arr[j - gap] > curr) {
+        arr[j] = arr[j - gap];
+        j -= gap;
+      }
+      arr[j] = curr;
+    }
+  }
+  return arr;
+}
+
+console.log(shellSort([12, 34, 54, 2, 3])); // [2, 3, 12, 34, 54]
+
+// Approach 2: Knuth Gaps
+// Time: O(n^1.5) worst | Space: O(1)
+// Gaps 1, 4, 13, 40, ... (h = 3h + 1) perform better than halving in practice.
+function shellSortKnuth(input) {
+  const arr = [...input];
+  let gap = 1;
+  while (gap < Math.floor(arr.length / 3)) gap = gap * 3 + 1;
+  for (; gap > 0; gap = (gap - 1) / 3) {
+    for (let i = gap; i < arr.length; i++) {
+      const curr = arr[i];
+      let j = i;
+      while (j >= gap && arr[j - gap] > curr) {
+        arr[j] = arr[j - gap];
+        j -= gap;
+      }
+      arr[j] = curr;
+    }
+  }
+  return arr;
+}
+
+console.log(shellSortKnuth([12, 34, 54, 2, 3])); // [2, 3, 12, 34, 54]

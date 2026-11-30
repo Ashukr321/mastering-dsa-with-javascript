@@ -19,3 +19,35 @@
  *   Input:  expr = "(()"
  *   Output: false (one unmatched opening bracket)
  */
+
+// Approach 1: Stack
+// Time: O(n) | Space: O(n)
+function isBalancedStack(expr) {
+  const stack = [];
+  for (const ch of expr) {
+    if (ch === "(") stack.push(ch);
+    else if (ch === ")") {
+      if (stack.length === 0) return false;
+      stack.pop();
+    }
+  }
+  return stack.length === 0;
+}
+
+console.log(isBalancedStack("(()())")); // true
+console.log(isBalancedStack("(()")); // false
+
+// Approach 2: Counter
+// Time: O(n) | Space: O(1)
+// With a single bracket type the stack only ever holds "(", so its size is all we need.
+function isBalancedCounter(expr) {
+  let open = 0;
+  for (const ch of expr) {
+    if (ch === "(") open++;
+    else if (ch === ")" && --open < 0) return false;
+  }
+  return open === 0;
+}
+
+console.log(isBalancedCounter("(()())")); // true
+console.log(isBalancedCounter("(()")); // false

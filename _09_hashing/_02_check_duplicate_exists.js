@@ -15,3 +15,29 @@
  *   Input:  nums = [1, 2, 3, 1]
  *   Output: true (1 appears twice)
  */
+
+// Approach 1: Sorting
+// Time: O(n log n) | Space: O(n)
+function containsDuplicateSort(nums) {
+  const sorted = [...nums].sort((a, b) => a - b);
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i] === sorted[i - 1]) return true;
+  }
+  return false;
+}
+
+console.log(containsDuplicateSort([1, 2, 3, 1])); // true
+
+// Approach 2: Hash Set
+// Time: O(n) | Space: O(n)
+function containsDuplicateSet(nums) {
+  const seen = new Set();
+  for (const num of nums) {
+    if (seen.has(num)) return true;
+    seen.add(num);
+  }
+  return false;
+}
+
+console.log(containsDuplicateSet([1, 2, 3, 1])); // true
+console.log(containsDuplicateSet([1, 2, 3, 4])); // false
